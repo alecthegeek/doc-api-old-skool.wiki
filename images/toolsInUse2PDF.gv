@@ -1,0 +1,20 @@
+digraph dfd{    
+        node[shape=record]
+        code [label="| Program Code"];
+        exe [label="| Executable Program"];
+        text [label="| Documetation Text"];
+        diagrams [label="| Source Diagrams"];
+        pdf [label="| PDF"];
+        sed [label="Stream Editor" shape=ellipse];
+        m4 [label=" Macro Processor" shape=ellipse];
+        diatools [label="Diagramming Tools" shape=ellipse];
+        pandoc [label="Document Processor" shape=ellipse];
+        code -> sed;
+        sed -> m4 [label="Code\nFragment"]; 
+        text -> m4
+        exe -> m4 [label="Program\nOutput"];
+        m4 -> pandoc
+        diagrams -> diatools
+        diatools -> pandoc
+        pandoc -> pdf
+}
