@@ -6,6 +6,7 @@ digraph dfd{
         diagrams [label="| Source Diagrams"];
         pdf [label="| PDF"];
         sed [label="Stream Editor" shape=ellipse];
+        build [label="Program Builder" shape=ellipse];
         m4 [label=" Macro Processor" shape=ellipse];
         diatools [label="Diagramming Tools" shape=ellipse];
         pandoc [label="Document Processor" shape=ellipse];
@@ -17,4 +18,6 @@ digraph dfd{
         diagrams -> diatools
         diatools -> pandoc
         pandoc -> pdf
+        code -> build [style=dotted];
+        build -> exe [style=dotted];
 }

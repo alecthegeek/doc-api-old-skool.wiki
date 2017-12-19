@@ -4,16 +4,21 @@ Setup
 I use a range of tools to help create and manage documentation
 
 The basic idea is that all my inputs are text files where possible. So
-for instance I use tools like Plantuml and Graphiz to create pictures
-from text. If that's not an option then I use tools like Gnu Dia or
-Freeplane that can create images from input files from the command line.
+for instance I use tools like [Plantuml](http://plantuml.com/) and
+[Graphiz](https://graphviz.gitlab.io/) to create pictures from text. If
+that's not an option then I use tools like [Dia Diagram
+Editor](http://dia-installer.de/) or [Freeplane](http://freeplane.org)
+that can create images files from input files controledd from the
+command line (so that Make can control it).
 
-For the actual text processing a collection of tools if required
+For the actual text processing a collection of tools is required
 
 -   Pandoc - a sophisticated tool to create final documents from source
     documentation. In our case we are going to use Pandoc Markdown as
     our source format and output html, pdf, GitHub Markdown and word
-    counts.
+    counts. The advantage of Pandoc is that is can create a wide varorty
+    of output formats, including PDF, HTML, GitHub Markdown, text and
+    popular word processor formats.
 -   M4 macro processor - a macro processor is a tool that copies it's
     input to it's output, but changes the output depending on the
     directives it finds in the input along the way. This is very useful

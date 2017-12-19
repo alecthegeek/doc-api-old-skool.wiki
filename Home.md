@@ -18,9 +18,10 @@ This talk provides some qguiding principles and some examples of hoe to use the 
 chain. However you'll need to adapt these ideas for your specific needs and
 environment. 
 
-1. [[Why do we need API docs and who is going to read it]]?
-2. [[What sort of document arttifacts can we create]]?
-3. Are there any [[tools]] to help us and what is the workflow?
-4. Show me how it [[how]]A
-5. [[Hints and Tips]]
+1. [[Why]] are we writing docs and [[who]] is going to read them
+2. [[What]] document can we create?
+3. [[How]] can I choose tools?
+4. How do I use my [[tools]]?
+5. What is my [[workflow]]
+5. Any [[Hints and Tips]]?
 
