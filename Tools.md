@@ -73,6 +73,10 @@ recipes.
 Creating a file of Pandoc markdown from M4 macro text and creating a PDF
 file
 
+    # Create a Pandoc markdown file by running m4
+    %.pmd: %.m4 $(THISMAKEFILE)
+        m4 -P $< > $@
+
 Now if you notice the from diagrams above we are missing the Stream
 Editor process that includes the code fragments. This is because the
 Stream Editor (`sed`) is actually run by `m4` by including the following
