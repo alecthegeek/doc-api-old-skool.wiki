@@ -3,6 +3,13 @@ Setup
 
 I use a range of tools to help create and manage documentation
 
+The basic idea is that all my inputs are text files where possible. So
+for instance I use tools like Plantuml and Graphiz to create pictures
+from text. If that's not an option then I use tools like Gnu Dia or
+Freeplane that can create images from input files from the command line.
+
+For the actual text processing a collection of tools if required
+
 -   Pandoc - a sophisticated tool to create final documents from source
     documentation. In our case we are going to use Pandoc Markdown as
     our source format and output html, pdf, GitHub Markdown and word
@@ -12,12 +19,10 @@ I use a range of tools to help create and manage documentation
     directives it finds in the input along the way. This is very useful
     for copying in source code framgements or the output from running
     commnands.
--   Plantuml - turns short scripts into simple UML diagrams. There are
-    useful for showing the sequence of API calls or how various
-    components in the solution are connected
 -   Make - Automates the documentation build
 
-You also need your favourite text editor and version control tool.
+You also need your favourite text editor and version control tool. I'm
+using Vim and Git
 
 As I publish a lot of material via GitHub I use Gollum as part of my
 documention review workflow. More about using GitHub as a publication
@@ -27,8 +32,9 @@ platform here. \#TODO
     sudo apt-get -y install libicu-dev
     gem install gollum rdiscount github-markdown charlock_holmes
 
-Full details are provide in the
-[`toolSetup.sh`](https://github.com/alecthegeek/lca2018/) script.
+A complete example setup
+script[`toolSetup.sh`](https://github.com/alecthegeek/lca2018/) is
+provided
 
 Using the tools
 ===============
@@ -44,11 +50,11 @@ final documents.
 
 Firtly let's just create a simple PDF file
 
-images/toolsInUse2PDF.png
+\[\[images/toolsInUse2PDF.png\]\]
 
 Now let's actually create a set up markdown ready for publiction to
 GitHub.
 
-images/toolsInUse2GitHub.png
+\[\[images/toolsInUse2GitHub.png\]\]
 
 It would also be useful to get a word count
