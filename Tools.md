@@ -17,8 +17,8 @@ For the actual text processing a collection of tools if required
 -   M4 macro processor - a macro processor is a tool that copies it's
     input to it's output, but changes the output depending on the
     directives it finds in the input along the way. This is very useful
-    for copying in source code framgements or the output from running
-    commnands.
+    for copying in source code fragments or the output from running
+    commands.
 -   Make - Automates the documentation build
 
 You also need your favourite text editor and version control tool. I'm
@@ -48,7 +48,7 @@ large html file \* PDF document or other format for publication
 Here are some examples of how you can use the tools to generate your
 final documents.
 
-Firtly let's just create a simple PDF file
+Firstly let's just create a simple PDF file
 
 ![Creating a PDF file](images/toolsInUse2PDF.png)
 
@@ -57,4 +57,26 @@ GitHub.
 
 ![Creating a GitHub wiki file](images/toolsInUse2GitHub.png)
 
-It would also be useful to get a word count
+It would also be useful to get a word count by creating plain text
+output and then running that through `wc -w`.
+
+From the above diagrams it's pretty obvious that this whole process
+needs to be automated. You can use whatever build tool you want, I
+picked [GNU Make](https://www.gnu.org/software/make/).
+
+Setting up a Makefile
+---------------------
+
+So from the above pictures we can see the need for some canned Make
+recipes.
+
+Creating a file of Pandoc markdown from M4 macro text and creating a PDF
+file
+
+
+    ``
+
+    Now if you notice the from diagrams above we are missing the Stream Editor process that includes the code
+    fragments. This is because the Stream Editor (`sed`) is actually run by `m4` by including the following
+
+m4\_esyscmd(\[\[sed -ne '/Create Pandoc/,+3p' ../Makefile\]\]) \`\`\`
