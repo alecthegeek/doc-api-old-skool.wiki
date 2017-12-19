@@ -50,7 +50,7 @@ final documents.
 
 Firtly let's just create a simple PDF file
 
-\[images/toolsInUse2PDF.png\]
+![Creating a PDF file](images/toolsInUse2PDF.png)
 
 Now let's actually create a set up markdown ready for publiction to
 GitHub.
