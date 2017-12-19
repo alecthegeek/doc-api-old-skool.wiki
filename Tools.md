@@ -55,6 +55,6 @@ Firtly let's just create a simple PDF file
 Now let's actually create a set up markdown ready for publiction to
 GitHub.
 
-\[\[images/toolsInUse2GitHub.png\]\]
+![Creating a GitHub wiki file](images/toolsInUse2GitHub.png)
 
 It would also be useful to get a word count
