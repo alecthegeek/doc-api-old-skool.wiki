@@ -1,5 +1,5 @@
 m4_changequote([[, ]])
-# Tools
+# Setup
 
 I use a range of tools to help create and manage documentation
 
@@ -17,11 +17,38 @@ the sequence of API calls or how various components in the solution are connecte
 You also need your favourite text editor and version control tool.
 
 As I publish a lot of material via GitHub I use Gollum as part of my
-documention review workflow
+documention review workflow. More about using GitHub as a publication platform here. #TODO
 
 ```
 m4_esyscmd([[sed -ne '/Install Gollum/,$p' ../filerepo/toolSetup.sh]])
 ```
+Full details are provide in the [`toolSetup.sh`](https://github.com/alecthegeek/lca2018/) script.
 
-Full details are provide in the `toolSetup.sh` script.
+# Using the tools
+
+The there are a variety of inputs:
+* Text
+* Program code
+* Program output
+* Diagrams
+* Generated API docs etc)
+
+and one or more output options
+* Multiple html or markdown pages
+* One large html file
+* PDF document or other format for publication
+
+Here are some examples of how you can use the tools to generate your final
+documents.
+
+Firtly let's just create a simple PDF file
+
+[[images/toolsInUse2PDF.png]]
+
+Now let's actually create a set up markdown ready for publiction to GitHub.
+
+
+[[images/toolsInUse2GitHub.png]]
+
+It would also be useful to get a word count
 
