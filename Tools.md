@@ -82,3 +82,13 @@ Editor process that includes the code fragments. This is because the
 Stream Editor (`sed`) is actually run by `m4` by including the following
 
     m4_esyscmd([[sed -ne '/Install Gollum/,$p' ../filerepo/toolSetup.sh]])
+
+Couple of tips for using `m4`
+
+1.  Use the `-P` option so that all macro names and other directives
+    start with `m4_` to make them stand out
+2.  At the start of your text input put the command \`\`. It makes
+    quoting arguments easier, especially when dealing with commands
+    passed to the shell.
+
+You can look in the source file for this content so see how this is done
