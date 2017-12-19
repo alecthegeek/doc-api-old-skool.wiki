@@ -79,4 +79,5 @@ file
     Now if you notice the from diagrams above we are missing the Stream Editor process that includes the code
     fragments. This is because the Stream Editor (`sed`) is actually run by `m4` by including the following
 
-m4\_esyscmd(\[\[sed -ne '/Create Pandoc/,+3p' ../Makefile\]\]) \`\`\`
+m4\_esyscmd(\[\[sed -ne '/Install Gollum/,\$p'
+../filerepo/toolSetup.sh\]\]) \`\`\`
