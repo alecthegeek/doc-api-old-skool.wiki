@@ -4,17 +4,15 @@ LCA 2018
 Publish API docs with "old skool" Free tools
 ============================================
 
-This article was originally presented at Linux Conf AU 2018 on the
+This article was originally presented at Linux Conf AU 2018 in the
 Developer's Miniconf session
 
     API developers need to frequently push good quality documents to their users.
-    Just throwing an API specification onto a website if not good enough and will
-    make life very hard for your community.
+    Just throwing an API specification onto a website is not good enough and will make life very hard for other developers.
 
-    This article will focus on how to create and publish documentation quickly and
-    easily as part of the development process. Using free tools and hosting services,
-    plus some time to set up a docs "build" system you can make edits fast and easy,
-    so that the documentation is more likely to be kept up to date and be useful.
+    This article will focus on how to create and publish documentation quickly and easily as part of the development process.
+    Using Free tools and free of cost hosting services, plus some time to set up a docs "build" system,
+    you can make edits quickly and easily so that the documentation is more likely to be kept up to date and be useful. 
 
 API developers need to frequently publish good quality documents to
 their users. Just throwing an API specification onto a website, maybe
