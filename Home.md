@@ -1,24 +1,3 @@
----
-abstract: |
-    API developers need to frequently push good quality documents to their
-    users. Just throwing an API specification onto a website is not good
-    enough and will make life very hard for other developers.
-
-    This article focuses on how to create and publish documentation quickly
-    and easily using a development workflow. Using Free tools and free of
-    cost hosting services, plus some time to set up a docs "build, review
-    and publish" system, you can make edits quickly and easily so that the
-    documentation is more likely to be kept up to date and be useful.
-
-    This article was originally presented at Linux Conf AU 2018 in the
-    Developer's Miniconf session
-author:
-- 'Alec Clews, <alec.clews@papercut.com>'
-institute: 'PaperCut Software Pty Ltd, Melbourne Australia'
-tags: 'documentation, tools, pandoc, API documentation'
-title: 'LCA 2018: Publish API docs with "old skool" Free tools'
----
-
 API developers need to provide their community with good quality API
 documents and it needs to be current, correct and useful Just throwing
 an API specification onto a website, maybe with a coouple of simple
