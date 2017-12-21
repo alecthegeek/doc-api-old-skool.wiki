@@ -1,25 +1,30 @@
-LCA 2018
-========
+---
+abstract: |
+    API developers need to frequently push good quality documents to their
+    users. Just throwing an API specification onto a website is not good
+    enough and will make life very hard for other developers.
 
-Publish API docs with "old skool" Free tools
-============================================
+    This article focuses on how to create and publish documentation quickly
+    and easily using a development workflow. Using Free tools and free of
+    cost hosting services, plus some time to set up a docs "build, review
+    and publish" system, you can make edits quickly and easily so that the
+    documentation is more likely to be kept up to date and be useful.
 
-This article was originally presented at Linux Conf AU 2018 in the
-Developer's Miniconf session
+    This article was originally presented at Linux Conf AU 2018 in the
+    Developer's Miniconf session
+author:
+- 'Alec Clews, <alec.clews@papercut.com>'
+institute: 'PaperCut Software Pty Ltd, Melbourne Australia'
+tags: 'documentation, tools, pandoc, API documentation'
+title: 'LCA 2018: Publish API docs with "old skool" Free tools'
+---
 
-    API developers need to frequently push good quality documents to their users.
-    Just throwing an API specification onto a website is not good enough and will make life very hard for other developers.
-
-    This article will focus on how to create and publish documentation quickly and easily as part of the development process.
-    Using Free tools and free of cost hosting services, plus some time to set up a docs "build" system,
-    you can make edits quickly and easily so that the documentation is more likely to be kept up to date and be useful. 
-
-API developers need to frequently publish good quality documents to
-their users. Just throwing an API specification onto a website, maybe
-with a coouple of simple examples from your unit tests, will confuse
-your community and make their life harder. Result? Fewer people using
-your API and more work to support people who are using your API
-incorrectly.
+API developers need to provide their community with good quality API
+documents and it needs to be current, correct and useful Just throwing
+an API specification onto a website, maybe with a coouple of simple
+examples from your unit tests, will confuse your community and make
+their life harder. Result? Fewer people using your API and more work to
+support people who are using your API incorrectly.
 
 This article will focus on how to create and publish documentation
 quickly and easily as part of good developer workflow. Using free tools
@@ -35,7 +40,7 @@ environment.
 First lets look at some fundamental questions. The WHY and WHO
 
 Why
----
+===
 
 When you create an API you need people to use it. The more it gets used
 the greater it's value. There are a few different critical success
@@ -58,7 +63,7 @@ Investing in good quality documentation makes sense because:
 3.  Your solution looks good
 
 Who
----
+===
 
 When creating content of **any** type it's of vital importance to
 consider who your audience is. For instance the audience for this
@@ -80,7 +85,7 @@ For public API the following comments are generally applicable
 Now we have a landscape we can start to look at what we need to create
 
 What
-----
+====
 
 Good quality documentation needs to include a variety of material to
 make complex details easier to understand. For instance
@@ -104,13 +109,13 @@ be emphasized.
 -   API documentation provides the back up reference material
 
 How
----
+===
 
 Use tools!
 
-Use tools!
-
-I use a range of tools to help create and manage documentation
+Use a range of tools to help create and manage documentation. The tool
+selection will often vary depending on the project, for instance to
+create the material for this article I used Graphiz for the first time.
 
 The basic idea is that all my inputs are text files where possible. So
 for instance I use tools like [Plantuml](http://plantuml.com/) and
@@ -120,14 +125,15 @@ Editor](http://dia-installer.de/) or [Freeplane](http://freeplane.org)
 that can create images files from input files controledd from the
 command line (so that Make can control it).
 
-For the actual text processing a collection of tools is required
+For the actual text processing I have a core collection of tools used on
+most projects.
 
 -   Pandoc - a sophisticated tool to create final documents from source
-    documentation. In our case we are going to use Pandoc Markdown as
-    our source format and output html, pdf, GitHub Markdown and word
-    counts. The advantage of Pandoc is that is can create a wide varorty
-    of output formats, including PDF, HTML, GitHub Markdown, text and
-    popular word processor formats.
+    documentation. In our example we are going to create Pandoc Markdown
+    as our source format and output html, pdf, and GitHub Markdown. The
+    advantage of Pandoc is that is can create a wide varorty of output
+    formats, including PDF, HTML, GitHub Markdown, text and popular word
+    processor formats.
 -   M4 macro processor - a macro processor is a tool that copies it's
     input to it's output, but changes the output depending on the
     directives it finds in the input along the way. This is very useful
@@ -136,13 +142,27 @@ For the actual text processing a collection of tools is required
 -   Make - Automates the documentation build
 
 You also need your favourite text editor and version control tool. I'm
-using Vim and Git
+using Git because I cam publishing material to GitHub.
 
-As I publish a lot of material via GitHub I use Gollum as part of my
-documentation review workflow. More about using GitHub as a publication
-platform here. \#TODO
+As I publish a lot of material via GitHub I use
+[Gollum](https://github.com/gollum/gollum) as part of my documentation
+review workflow. More about using GitHub as a publication platform here.
+\#TODO
 
-### Tool Setup
+Tool Setup
+----------
+
+Most of the above tools can be install via your package manager, for
+instance:
+
+    # Add core doc tools
+    sudo apt-get install -y pandoc plantuml make m4 vim-gtk git
+
+    # Want to build PDF with Pandoc
+    apt-get install texlive
+
+Now I install Gollum to preview Wiki content before pushing to GitHub.
+Noet that you will need a working Ruby environment for this
 
     # Install Gollum for for Preview
     sudo apt-get -y install libicu-dev
@@ -153,7 +173,7 @@ script[`toolSetup.sh`](https://github.com/alecthegeek/lca2018/) is
 provided
 
 Using the tools
-===============
+---------------
 
 The there are a variety of inputs: \* Text \* Program code \* Program
 output \* Diagrams \* Generated API docs etc)
@@ -180,8 +200,7 @@ From the above diagrams it's pretty obvious that this whole process
 needs to be automated. You can use whatever build tool you want, I
 picked [GNU Make](https://www.gnu.org/software/make/).
 
-Setting up a Makefile
----------------------
+### Setting up a Makefile
 
 So from the above pictures we can see the need for some canned Make
 recipes.
@@ -204,7 +223,7 @@ Couple of tips for using `m4`
 1.  Use the `-P` option so that all macro names and other directives
     start with `m4_` to make them stand out
 2.  At the start of your text input put the command
-    `m4_changequote([[, ]])`. It makes quoting arguments easier,
+    `[[m4_changequote([[, ]])]]`. It makes quoting arguments easier,
     especially when dealing with commands passed to the shell.
 
 You can look in the source file for this content so see how this is done
