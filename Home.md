@@ -1,6 +1,7 @@
 
-Alec Clews (PaperCut Software)
+Author: Alec Clews (PaperCut Software)
 
+```
 API developers need to frequently push good quality documents to their
 users. Just throwing an API specification onto a website is not good
 enough and will make life very hard for other developers.
@@ -13,6 +14,7 @@ documentation is more likely to be kept up to date and be useful.
 
 This article was originally presented at Linux Conf AU 2018 during the
 Developer’s Miniconf session
+```
 
 # Front Matter
 
