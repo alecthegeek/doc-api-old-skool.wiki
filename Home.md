@@ -1,7 +1,7 @@
 
-<title>
+<h1>
 Publish API docs with “old skool” Free tools
-</title>
+</h1>
 
 Author: Alec Clews (PaperCut Software)
 
@@ -201,11 +201,40 @@ be emphasized.
     information
 5.  API documentation provides the backup reference material
 
-\#TODO
+The simplest solution I have found it to use Markdown as my text input
+format, either
+
+  - [GitHub
+    Markdown](https://guides.github.com/features/mastering-markdown/)
+    (gfm) OR
+  - [Pandoc Markdown](https://pandoc.org/MANUAL.html#pandocs-markdown)
+    (pmd)
+
+Text written in gfm can be pubished directectly to a GitHub wiki and if
+is you publishing engine then it’s the simplest route. However Pandoc
+provides the ability to pubish material in multeiple formats, including
+html, pdf and many others. This makes it a more flexible choice.
+
+The core of this document tool chain is the m4 macro processor. This
+engine does most of the heavy lifing and allows the documentation to be
+manupulated in different ways:
+
+  - Insert the contents of other files
+  - Define macros to automate a common action (e.g. some specific
+    Markdown formatting) that can be applied repeatedly. This reduses
+    maintainence when somthing needs to be changed
+  - Run some arbitrary shell command and insert the content. This is
+    useful in a few dirrent ways:
+      - Run a sample program and insert the output into the document
+      - Use the power of the Bash script engine and the rich set of UNIX
+        test processing tools to create content. For instance
+          - Extract small pieces of code to inserted
+          - Run utilities to create additional program documention for
+            inclusion
 
 # How can we create, maintain and manage this content?
 
-## Use tools\!
+## Use Tools\!
 
 Use a range of tools to help create and manage documentation. The tool
 selection will often vary depending on the project:
