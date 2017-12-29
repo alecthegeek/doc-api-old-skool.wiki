@@ -1,35 +1,13 @@
----
-abstract: |
-    API developers need to frequently push good quality documents to their
-    users. Just throwing an API specification onto a website is not good
-    enough and will make life very hard for other developers.
+# Front Matter
 
-    This article focuses on how to create and publish documentation quickly
-    and easily using a development workflow. Using Free tools and free of
-    cost hosting services, plus some time to set up a docs "build, review
-    and publish" system, you can make edits quickly and easily so that the
-    documentation is more likely to be kept up to date and be useful.
-
-    This article was originally presented at Linux Conf AU 2018 during the
-    Developer's Miniconf session
-author: 'Alec Clews (PaperCut Software)'
-tags: 'documentation, tools, pandoc, API documentation'
-title: 'Publish API docs with "old skool" Free tools'
----
-
-Front Matter
-============
-
-Acknowledgment
---------------
+## Acknowledgment
 
 This article is based on work done at [PaperCut
 Software](https://www.papercut.com/) who kindly sponsored this
 publication. The techniques discussed in this article are used daily to
 publish material to PaperCut development partners.
 
-Copyright and License
----------------------
+## Copyright and License
 
 The content of this document, and all related material, are Copyright
 (C) 2017-18 Alec Clews. All rights reserved under the terms of the
@@ -41,9 +19,9 @@ International](https://creativecommons.org/licenses/by-sa/4.0/) license.
 
 You are free to:
 
--   Share --- copy and redistribute the material in any medium or format
+  - Share — copy and redistribute the material in any medium or format
 
--   Adapt --- remix, transform, and build upon the material for any
+  - Adapt — remix, transform, and build upon the material for any
     purpose, even commercially.
 
 The licensor cannot revoke these freedoms as long as you follow the
@@ -51,26 +29,25 @@ license terms.
 
 Under the following terms:
 
--   Attribution --- You must give appropriate credit, provide a link to
+  - Attribution — You must give appropriate credit, provide a link to
     the license, and indicate if changes were made. You may do so in any
     reasonable manner, but not in any way that suggests the licensor
     endorses you or your use.
 
--   ShareAlike --- If you remix, transform, or build upon the material,
+  - ShareAlike — If you remix, transform, or build upon the material,
     you must distribute your contributions under the same license as the
     original.
 
--   No additional restrictions --- You may not apply legal terms or
+  - No additional restrictions — You may not apply legal terms or
     technological measures that legally restrict others from doing
     anything the license permits.
 
 Please see the LICENSE file on in the source repository \#TODO Add link
 
-Introduction
-============
+# Introduction
 
-![A Clever
-Meme](images/meme.jpg "One Does Not Simply Generate API Docs")\
+![A Clever Meme](images/meme.jpg
+"One Does Not Simply Generate API Docs")  
 
 API developers need to provide their community with good quality API
 documents that are current, correct and useful. Just throwing an API
@@ -81,24 +58,23 @@ people using your API incorrectly.
 
 This article will focus on how to create and publish documentation
 quickly and easily as part of good developer workflow. Using free tools
-and hosting services, plus some time to set up a docs "build" system you
+and hosting services, plus some time to set up a docs “build” system you
 can make edits quickly and easily so that the documentation is more
 likely to be kept up to date, and be useful.
 
 We will discuss at some guiding principles and considerations before
 providing detailed examples of how you might implement such a system
-with a specific toolchain. However, you'll need to adapt these ideas to
+with a specific toolchain. However, you’ll need to adapt these ideas to
 your specific needs and environment. Each project will be different, for
 instance I added Graphviz to my normal tool chain for this project so
 that I could create data flow diagrams.
 
-First, let's look at some fundamental questions. The WHY and WHO
+First, let’s look at some fundamental questions. The WHY and WHO
 
-Why is API documentation important?
-===================================
+# Why is API documentation important?
 
 When you create an API you need people to use it. The more it gets used
-the greater it's value. There are a few different critical success
+the greater it’s value. There are a few different critical success
 factors for a good API, they include
 
 1.  Is it useful?
@@ -107,9 +83,9 @@ factors for a good API, they include
 4.  Do customers know about it?
 5.  What is the competitive landscape and supporting ecosystem?
 
-So an important factor is how "Is it easy to use" is our API. This is
+So an important factor is how “Is it easy to use” is our API. This is
 often a subjective, but good quality documentation helps make using your
-API as "frictionless as possible. That is what the rest of this article
+API as “frictionless as possible. That is what the rest of this article
 is about.
 
 Investing in good quality documentation makes sense because:
@@ -119,10 +95,9 @@ Investing in good quality documentation makes sense because:
 3.  It will give potential users greater confidence in the underlying
     quality of your solution
 
-Who are we writing our documentation for?
-=========================================
+# Who are we writing our documentation for?
 
-When creating content of **any** type it's of vital importance to
+When creating content of **any** type it’s of vital importance to
 consider who your audience is. For instance, the audience for this
 material is experienced developers who may not have written
 documentation for general consumption before.
@@ -134,7 +109,7 @@ For a public API the following comments are generally applicable
     you provide
 2.  Readers will have varying levels of skill and experience, \#and
     assuming specific knowledge may make it very hard to adopt your API
-3.  Don't assume a specific set of developer tools and implementation
+3.  Don’t assume a specific set of developer tools and implementation
     languages. Most network APIs are language agnostic and even if your
     API requires a specific language the other tooling may be different
     (e.g. build tools)
@@ -146,18 +121,16 @@ For a public API the following comments are generally applicable
 Now we have a landscape we can start to look at what we need to create
 to support the successful adoption of our API as widely as possible.
 
-What do we need to create?
-==========================
+# What do we need to create?
 
 API documentation must be:
 
--   Easy to understand
--   Accurate
--   Complete
--   Current
+  - Easy to understand
+  - Accurate
+  - Complete
+  - Current
 
-Keep the Documentation Current
-------------------------------
+## Keep the Documentation Current
 
 Obviously this takes effort, and that effort must be ongoing.
 
@@ -166,7 +139,7 @@ Obviously this takes effort, and that effort must be ongoing.
 > season and then just leaving it alone and hoping it grows beautiful
 > with nothing invasive, no weeds, nothing bad. Sure you might have a
 > few things that are still there at the end of the season, just like
-> some parts of your docs will still be accurate even if you don't
+> some parts of your docs will still be accurate even if you don’t
 > update them.*
 
 > *But abandoned documentation, just like an abandoned garden, will get
@@ -174,15 +147,14 @@ Obviously this takes effort, and that effort must be ongoing.
 > on. Treat reports of difficulty with your docs or inaccuracy in them
 > as seriously as you treat reports of dead plants or dangerous
 > infrastructure in a garden that you want to keep welcoming and
-> beautiful.*''
+> beautiful.*’’
 
 > **E. Dunham, speaking at [GitHub
 > Universe](https://youtu.be/eHWPkOVoJW8?t=29m21s), October 2017** \`
 > Ease of update and publication are fundamental to help ease to burden
 > of continues maintenance.
 
-Make the Documentation easy to understand
------------------------------------------
+## Make the Documentation easy to understand
 
 Good quality documentation needs to include a variety of material to
 make complex details easier to understand. For instance
@@ -208,18 +180,16 @@ be emphasized.
 
 \#TODO
 
-How can we create, maintain and manage this content?
-====================================================
+# How can we create, maintain and manage this content?
 
-Use tools!
-----------
+## Use tools\!
 
 Use a range of tools to help create and manage documentation. The tool
 selection will often vary depending on the project:
 
--   What format is the current documentation in?
--   How will the information be updated and published?
--   What sort of content and artifacts are required?
+  - What format is the current documentation in?
+  - How will the information be updated and published?
+  - What sort of content and artifacts are required?
 
 For the documents I manage I have five core principles I apply as widely
 as possible:
@@ -229,13 +199,13 @@ as possible:
     manual process as possible
 3.  Changes can be made and published as soon as possible (usually
     within minutes of identifying the need)
-4.  Don't repeat things -- in particular use existing program code and
+4.  Don’t repeat things – in particular use existing program code and
     the results of running those programs
-5.  Know when to be to break the "rules"
+5.  Know when to be to break the “rules”
 
-My tool chain has a few "goto" tools that I use all the time
+My tool chain has a few “goto” tools that I use all the time
 
--   Pandoc - a sophisticated tool to create output documents from
+  - Pandoc - a sophisticated tool to create output documents from
     markdown text In our example, we are going to use Pandoc Markdown as
     our source format and output HTML, pdf, and GitHub Markdown as
     needed. The other advantage with Pandoc is that if we currently have
@@ -243,18 +213,18 @@ My tool chain has a few "goto" tools that I use all the time
     export it to Markdown format when starting our documentation
     project.
 
--   Plantuml -- allows me to create simple UML diagrams from small text
+  - Plantuml – allows me to create simple UML diagrams from small text
     files.
 
--   M4 macro processor - a macro processor is a tool that copies it's
+  - M4 macro processor - a macro processor is a tool that copies it’s
     input to its output, but changes the output depending on the
     directives it finds in the input along the way. This is very useful
     for copying in source code or the output from running commands.
 
--   Make - Automates the documentation build and makes it easier to run
+  - Make - Automates the documentation build and makes it easier to run
     various tool chain.
 
-You also need your favourite text editor and version control tool. I'm
+You also need your favourite text editor and version control tool. I’m
 using Git because I will publish material to GitHub.
 
 As I publish a lot of material via GitHub I also use
@@ -264,11 +234,10 @@ review workflow. More about using GitHub as a publication platform here.
 
 Other tools you can consider include:
 
--   Graphviz, mentioned earlier
--   GNU Dia diagramming tool
+  - Graphviz, mentioned earlier
+  - GNU Dia diagramming tool
 
-Tool Setup
-----------
+## Tool Setup
 
 Most of the above tools can be install via your package manager, for
 instance:
@@ -279,81 +248,86 @@ instance:
     cd /tmp
     wget https://github.com/jgm/pandoc/releases/download/2.0.5/pandoc-2.0.5-1-amd64.deb
     sudo dpkg --install pandoc*.deb
-
+    
     # Want to build PDF files with Pandoc, need latex
     apt-get install texlive
-
+    
     # Want x ref for figures in Pandoc
     pip install --upgrade --pre pandoc-figno
-
+    
     # Setup Ruby for Gollum
 
 Now I install Gollum to preview Wiki content before pushing to GitHub.
 Note that you will need a working Ruby environment for this
 
-    # Install Gollum for for Preview
-    sudo apt-get -y install libicu-dev
-    gem install gollum rdiscount github-markdown charlock_holmes
+``` 
+# Install Gollum for for Preview
+sudo apt-get -y install libicu-dev
+gem install gollum rdiscount github-markdown charlock_holmes
+
+```
 
 A complete example setup
 script[`toolSetup.sh`](https://github.com/alecthegeek/lca2018/) is
 provided
 
-Using the tools
----------------
+## Using the tools
 
 Then there are a variety of inputs:
 
--   Text
--   Program code
--   Program output
--   Diagrams
--   Generated API docs etc
+  - Text
+  - Program code
+  - Program output
+  - Diagrams
+  - Generated API docs etc
 
 and one or more output options
 
--   Multiple HTML or markdown pages
--   One large HTML file
--   PDF document or other format for publication
+  - Multiple HTML or markdown pages
+  - One large HTML file
+  - PDF document or other format for publication
 
 Here are some examples of how you can use the tools to generate your
 final documents.
 
 Figure [1](#fig:makePDF) shows the steps to create a simple PDF file
 
-![Figure 1: Creating a PDF
-file](images/toolsInUse2PDF.png){#fig:makePDF}
+![Figure 1: Creating a PDF file](images/toolsInUse2PDF.png)
 
 The steps, see figure [2](#fig:makeMD), to create a set of markdown
 files is very similiar.
 
-![Figure 2: Creating GitHub wiki
-files](images/toolsInUse2GitHub.png){#fig:makeMD}
+![Figure 2: Creating GitHub wiki files](images/toolsInUse2GitHub.png)
 
 It would also be useful to get a word count by creating plain text
 output and then running that through `wc -w`.
 
-From the above diagrams, it's pretty obvious that this whole process is
+From the above diagrams, it’s pretty obvious that this whole process is
 complex and needs to be automated. You can use whatever build tool you
 want, I use [GNU Make](https://www.gnu.org/software/make/).
 
-Setting up a Makefile
----------------------
+## Setting up a Makefile
 
 So from figure [1](#fig:makePDF) we can see some of the steps we need to
 automate the process
 
 Creating a file of Pandoc markdown from M4 macro text
 
-    # Create a Pandoc markdown file by running m4
-    %.pmd: %.m4 $(THISMAKEFILE)
-        m4 -P $< > $@
+``` 
+# Create a Pandoc markdown file by running m4
+%.pmd: %.m4 $(THISMAKEFILE)
+    m4 -P $< > $@
+
+```
 
 Now creating a PDF from a pandoc file
 
-    # Create a PDF from Pandoc Markdown file
-    $(PROJECT).pdf: $(PROJECT).pmd $(IMAGES) $(THISMAKEFILE) 
-        pandoc $(PANDOC_PDF_FLAGS) $< -o $@
+``` 
+# Create a PDF from Pandoc Markdown file
+$(PROJECT).pdf: $(PROJECT).pmd $(IMAGES) $(THISMAKEFILE) 
+    pandoc $(PANDOC_PDF_FLAGS) $< -o $@
+
+```
 
 The commands to create a file of markdown, instead of a PDF file, are
 slightly different.
@@ -366,79 +340,81 @@ Note:
 
     PANDOC_MD_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    --template=template.markdown
+    -t gfm --template=template.markdown
     PANDOC_PDF_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    --template=template.markdown --standalone  -t gfm --standalone -V 
-    documentclass=article --toc
+    -V documentclass=article --toc
 
 However there are two important pieces missing:
 
--   Running an exectble program to include it's output in the
+  - Running an exectble program to include it’s output in the
     documentation
--   Extracting specific lines from files to include their contents in
+  - Extracting specific lines from files to include their contents in
     the documentation using a stream editor.
 
 This function is provided by the m4 macro processor.
 
-M4 reads it's input file, and as it encourters m4 specific commands it
+M4 reads it’s input file, and as it encourters m4 specific commands it
 modifies the input before copying everting to the output.
 
 For example to copy the installation steps for the Gollum wiki server
-into this document I add the folowing text:
+into this document I add the folowing
+    text:
 
     m4_esyscmd([[sed -ne '/Install Gollum/,$p' ../filerepo/toolSetup.sh]])
 
 which results in
 
-    # Install Gollum for for Preview
-    sudo apt-get -y install libicu-dev
-    gem install gollum rdiscount github-markdown charlock_holmes
+``` 
+# Install Gollum for for Preview
+sudo apt-get -y install libicu-dev
+gem install gollum rdiscount github-markdown charlock_holmes
+
+```
 
 Couple of tips for using `m4`
 
 1.  Use the `-P` option so that all macro names and other directives
     start with `m4_` to make them stand out
-2.  At the start of your text put the command\
-    `m4_changequote([[, ]])`\
+2.  At the start of your text put the command  
+    `m4_changequote([[, ]])`  
     It makes quoting arguments easier, especially when dealing with
     commands passed to the shell.
 
 You can look in the source file for this content to see how this is done
 
-The Gory Details! Using M4 and Sed
-----------------------------------
+## The Gory Details\! Using M4 and Sed
 
 Making all these tools work together smoothly can be a lot of work.
 
-1.  Tools break when packages get upgraded -- take a lot of notes so
-    that you can re-apply your packages
+1.  Tools break when packages get upgraded – take a lot of notes so that
+    you can re-apply your packages
 2.  All the various flags and options for each tool ensure that the
     Makefile is complex.
 
-However, the payoff is that once it's all working you can edit, review
+However, the payoff is that once it’s all working you can edit, review
 and push changes in less than five minutes. Not only does this save a
 huge amount of time, but it means that I will make a change as soon as I
-need to because it's so easy.
+need to because it’s so easy.
 
-So let's look at some specific examples. I have a simple Python script
+So let’s look at some specific examples. I have a simple Python script
 that exposes a simple API. You can find the source code [here](#TODO).
 
 The code is layed out out in a specific way because I plan to:
 
--   extract specific portions of code to include in my documentation
--   use Python's built-in documentation features to create content
+  - extract specific portions of code to include in my documentation
+  - use Python’s built-in documentation features to create content
 
-To start with let's extract some API documentation:
+To start with let’s extract some API documentation:
 
--   `authApp()` -- Validate application credetionls and return a
-    sessions ID
--   `userExists()` -- Does a user exist?
--   `getActiveUserUUID()` -- Get the UUID for given active user
--   `getUserUUIDbyStatus()` -- Get the UUID for a given user, any status
--   `getUserAllDetails()` -- Get all the user details for a given active
+  - `authApp()` – Validate application credetionls and return a sessions
+    ID
+  - `userExists()` – Does a user exist?
+  - `getActiveUserUUID()` – Get the UUID for given active user
+  - `getUserUUIDbyStatus()` – Get the UUID for a given user, any status
+  - `getUserAllDetails()` – Get all the user details for a given active
     user
--   `getAllUsersByStatus()` -- List all the users, filtered by their
+  - `getAllUsersByStatus()` – List all the users, filtered by their
     active status
 
 This information is extracted directly from the code. If the code
@@ -450,7 +426,7 @@ The `m4` directive to generate the above documentation is complex, but
 worth discussing in detail because it shows the flexibly of using the
 UNIX text processing tools
 
-``` {.bash .numberLines}
+``` bash numberLines
 m4_syscmd([[for i in \
 $(sed -nEe '/server.register_function/s/^.+server.register_function\(([^)]+)\)/\1/p' \
   ../filerepo/src//server.py)
@@ -467,7 +443,7 @@ Line 2 extracts a list of the method calls exported by the API. This
 depends on the Python XML-RPC library feature that uses the
 `register.function()` to export an API call. The use of `sed` here is
 fairly advanced and a detailed explanation of this pattern substitution
-could almost make another talk! However it's fair to say that you can
+could almost make another talk\! However it’s fair to say that you can
 use any sophisticated pattern matching and substitution tool you want,
 for instance Gawk, Perl or Python.
 
@@ -482,14 +458,14 @@ docstring can be added
 The rest is Bash control loop to iterate through each API call and glue
 the various utilities together.
 
-Now let's use similar techniques to show how to use the API. I have a
+Now let’s use similar techniques to show how to use the API. I have a
 working client example at \#TODO
 
 and I need to highlight various aspects of API use.
 
-First let's show how to set up a client for connection
+First let’s show how to set up a client for connection
 
-``` {.python}
+``` python
 import xmlrpc.client
 
 host = "localhost"
@@ -499,7 +475,8 @@ urlEndPoint="http://"+host+":"+port+"/users"
 proxy = xmlrpc.client.ServerProxy(urlEndPoint) 
 ```
 
-the m4 directive to do this is
+the m4 directive to do this
+    is
 
     m4_esyscmd([[sed -ne '/import xmlrpc.client/,/proxy/p' ../filerepo/src/client1.py]])
 
@@ -509,85 +486,84 @@ creation of a `proxy` object) to identify the lines for extraction.
 Again any fixes to the example code will be automatically included the
 next time the documentation is regenerated.
 
-Now let's see how to use an API method, which gives an opportunity to
+Now let’s see how to use an API method, which gives an opportunity to
 see how to use `sed` in to extract and reformat content in other ways.
 
 The first step in using the API is to authenticate the application
 seesion with the server
 
-``` {.bash}
+``` bash
 m4_esyscmd([[sed -ne '/proxy.authApp/p' ../filerepo/src/client1.py]])
 ```
 
-``` {.python}
+``` python
     sessionID = proxy.authApp("app1","secret1")
 ```
 
-Notice that the above code fragement has been indented because it's
-intended in the code. Let's get ride of that
+Notice that the above code fragement has been indented because it’s
+intended in the code. Let’s get ride of
+that
 
-``` {.bash}
+``` bash
 m4_esyscmd([[sed -ne '/proxy.authApp/s/^[[:blank:]]*//p' ../filerepo/src/client1.py]])
 ```
 
-``` {.python}
+``` python
 sessionID = proxy.authApp("app1","secret1")
 ```
 
 However, as I said previously, just presenting the developer with a
 simple example that does not shows how to handle errors is frustring. So
-let's show some examples of how to handle errors.
+let’s show some examples of how to handle errors.
 
 Our API call return three classes of error
 
--   `xmlrpc.client.Fault`
--   `xmlrpc.client.ProtocolError`
--   `ConnectionError`
+  - `xmlrpc.client.Fault`
+  - `xmlrpc.client.ProtocolError`
+  - `ConnectionError`
 
 How do we deal with them?
 
-``` {.python}
+``` python
 except xmlrpc.client.Fault as error:
     print("""\nCall to user API failed with xml-rpc fault!
 reason {}""".format(
         error.faultString))
 ```
 
-which is inserted using the following m4 directive
+which is inserted using the following m4
+directive
 
-``` {.bash}
+``` bash
 m4_esyscmd([[sed -ne '/xmlrpc.client.Fault/{p;n;p;n;p;n;p;n;q}' ../filerepo/src/client1.py]])
 ```
 
 This is not super elegant, but solves the problem of just extracting the
 1st block for this exception.
 
-Alternative Approaches
-======================
+# Alternative Approaches
 
 As mentioned previously the specifc tools and techniques used in these
 examples are not the only options.
 
--   Build Tool: Use the automation tool you are most comfortable and
+  - Build Tool: Use the automation tool you are most comfortable and
     procutive with.
--   Language specific documentation frameworks. Many modern languages
+  - Language specific documentation frameworks. Many modern languages
     now come with tools for the creation of developer documentation. For
     example [Python](https://wiki.python.org/moin/DocumentationTools)
     and [Go](https://blog.golang.org/godoc-documenting-go-code). However
     many of these frameworks are limited because
-    -   They only work effectively for a single language
-    -   They encourage the creation of documentation limited to a
+      - They only work effectively for a single language
+      - They encourage the creation of documentation limited to a
         methods and packages/modules without providing the important
         broader context
-    -   They may be limited to the creation of text only material
-    -   Only a restricted set of output formats may be provided,
+      - They may be limited to the creation of text only material
+      - Only a restricted set of output formats may be provided,
         e.g. HTML only.
-
     However if you are happy with these constraints setup time can be
     significantly reduced.
 
-Publishing to GitHub
-====================
+# Publishing to GitHub
 
 There is nothing inherently special about publishing content to GitHub.
 You should be able to use other services such as GitLab and BitBucket,
