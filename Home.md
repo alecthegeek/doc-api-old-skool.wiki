@@ -1,6 +1,7 @@
 
 Author: Alec Clews (PaperCut Software)
 
+Abstract:
 ```
 API developers need to frequently push good quality documents to their
 users. Just throwing an API specification onto a website is not good
