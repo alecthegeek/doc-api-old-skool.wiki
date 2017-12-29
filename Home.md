@@ -360,7 +360,7 @@ slightly different.
 
     # Create a GitHub markdown file by running Pandoc
     Home.md: $(PROJECT).pmd $(THISMAKEFILE)
-        pandoc $(PANDOC_MD_FLAGS) $< -o $@
+        pandoc $(PANDOC_MD_FLAGS) -o $@ $<
 
 Note:
 
