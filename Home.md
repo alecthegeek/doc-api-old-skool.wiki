@@ -369,7 +369,7 @@ Note:
     --template=template.markdown
     PANDOC_PDF_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    --template=template.markdown --standalone  --standalone -V 
+    --template=template.markdown --standalone  -t gfm --standalone -V 
     documentclass=article --toc
 
 However there are two important pieces missing:
