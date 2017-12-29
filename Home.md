@@ -201,6 +201,12 @@ be emphasized.
     information
 5.  API documentation provides the backup reference material
 
+# How can we create, maintain and manage this content?
+
+## Use Tools\!
+
+## Content Format and Text Manipulation
+
 The simplest solution I have found it to use Markdown as my text input
 format, either
 
@@ -230,15 +236,9 @@ manupulated in different ways:
         test processing tools to create content. For instance
           - Extract small pieces of code to inserted
           - Run utilities to create additional program documention for
-            inclusion
-
-# How can we create, maintain and manage this content?
-
-## Use Tools\!
-
-Use a range of tools to help create and manage documentation. The tool
-selection will often vary depending on the project:
-
+            inclusion Use a range of tools to help create and manage
+            documentation. The tool selection will often vary depending
+            on the project:
   - What format is the current documentation in?
   - How will the information be updated and published?
   - What sort of content and artifacts are required?
