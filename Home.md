@@ -365,10 +365,12 @@ slightly different.
 Note:
 
     PANDOC_MD_FLAGS := --number-sections --standalone -f 
-    markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos
+    markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
+    --template template.markdown
     PANDOC_PDF_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    --standalone --standalone -V documentclass=article --toc
+    --template template.markdown --standalone  --standalone -V 
+    documentclass=article --toc
 
 However there are two important pieces missing:
 
