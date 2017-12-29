@@ -1,7 +1,7 @@
 
-<h1>
+<title>
 Publish API docs with “old skool” Free tools
-</h1>
+</title>
 
 Author: Alec Clews (PaperCut Software)
 
