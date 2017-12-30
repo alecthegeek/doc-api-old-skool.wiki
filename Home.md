@@ -128,9 +128,9 @@ documentation for general consumption before.
 For a public API the following comments are generally applicable
 
 1.  Your audience may not be confident with language you use to write
-    your documentions, \#and may have trouble reading any complex text
-    you provide
-2.  Readers will have varying levels of skill and experience, \#and
+    your documentions, and may have trouble reading any complex text you
+    provide
+2.  Readers will have varying levels of skill and experience, and
     assuming specific knowledge may make it very hard to adopt your API
 3.  Don’t assume a specific set of developer tools and implementation
     languages. Most network APIs are language agnostic and even if your
@@ -148,7 +148,7 @@ to support the successful adoption of our API as widely as possible.
 
 API documentation must be:
 
-  - Easy to understand
+  - Useful \# Easy to understand
   - Accurate
   - Complete
   - Current
@@ -201,9 +201,21 @@ be emphasized.
     information
 5.  API documentation provides the backup reference material
 
-# How can we create, maintain and manage this content?
+## Keeping the material Complete, Current and Accurate
 
-## Use Tools\!
+This is where the hard work comes in and there is no way to automate
+this:
+
+1.  Make sure that all API changes are reflected in the documentation as
+    soon as possible
+2.  Keep sample code up to date and use to test your assumptions about
+    the API
+3.  Respond to community questions by updating the documentation rather
+    than answering directlry
+4.  Fix all reported documentation bugs as soon as possible. Encourage
+    your community to report issues\`
+
+# How can we create, maintain and manage this content?
 
 ## Content Format and Text Manipulation
 
@@ -236,9 +248,11 @@ manupulated in different ways:
         test processing tools to create content. For instance
           - Extract small pieces of code to inserted
           - Run utilities to create additional program documention for
-            inclusion Use a range of tools to help create and manage
-            documentation. The tool selection will often vary depending
-            on the project:
+            inclusion
+
+Use a range of tools to help create and manage documentation. The tool
+selection will often vary depending on the project:
+
   - What format is the current documentation in?
   - How will the information be updated and published?
   - What sort of content and artifacts are required?
