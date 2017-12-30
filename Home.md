@@ -148,7 +148,8 @@ to support the successful adoption of our API as widely as possible.
 
 API documentation must be:
 
-  - Useful \# Easy to understand
+  - Useful
+  - Easy to understand
   - Accurate
   - Complete
   - Current
@@ -308,20 +309,22 @@ Other tools you can consider include:
 Most of the above tools can be install via your package manager, for
 instance:
 
-    # Add core doc tools
-    sudo apt-get install -y plantuml graphviz make m4 vim-gtk git python3-pip python3-dev python3-setuptools python3-wheel
-    # Can't install Pandoc from standard repos because it's very out of date
-    cd /tmp
-    wget https://github.com/jgm/pandoc/releases/download/2.0.5/pandoc-2.0.5-1-amd64.deb
-    sudo dpkg --install pandoc*.deb
-    
-    # Want to build PDF files with Pandoc, need latex
-    apt-get install texlive
-    
-    # Want x ref for figures in Pandoc
-    pip install --upgrade --pre pandoc-figno
-    
-    # Setup Ruby for Gollum
+``` 
+# Add core doc tools
+sudo apt-get install -y plantuml graphviz make m4 vim-gtk git python3-pip python3-dev python3-setuptools python3-wheel
+# Can't install Pandoc from standard repos because it's very out of date
+cd /tmp
+wget https://github.com/jgm/pandoc/releases/download/2.0.5/pandoc-2.0.5-1-amd64.deb
+sudo dpkg --install pandoc*.deb
+
+# Want to build PDF files with Pandoc, need latex
+apt-get install texlive
+
+# Want x ref for figures in Pandoc
+pip install --upgrade --pre pandoc-figno
+
+
+```
 
 Now I install Gollum to preview Wiki content before pushing to GitHub.
 Note that you will need a working Ruby environment for this
@@ -330,6 +333,19 @@ Note that you will need a working Ruby environment for this
 # Install Gollum for for Preview
 sudo apt-get -y install libicu-dev
 gem install gollum rdiscount github-markdown charlock_holmes
+
+
+# Install gh-md-toc  from https://github.com/ekalinin/github-markdown-toc
+
+mkdir ~/bin
+wget https://raw.githubusercontent.com/ekalinin/github-markdown-toc/master/gh-md-toc -o ~/bin/gh-md-toc
+chmod a+x ~/bin/gh-md-toc
+
+if  ! -x ~/bin/gh-md-toc  ; then
+  # Only works on GNU systems? Beware Mac users
+  printf '\n# Added for install of gh-md-toc %(%F)T\nPATH=~/bin:$PATH\n' >> ~/.bashrc
+  echo "PATH updated. Please restart terminal session"
+fi
 
 ```
 
@@ -398,7 +414,7 @@ $(PROJECT).pdf: $(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 The commands to create a file of markdown, instead of a PDF file, are
 slightly different.
 
-    # Create a GitHub markdown file by running Pandoc
+    # Create a GitHub markdown file by running Pandoc. Then create TOC.
     Home.md: $(PROJECT).pmd  $(IMAGES) template.markdown $(THISMAKEFILE)
         pandoc $(PANDOC_MD_FLAGS) -o $@ $<
 
@@ -435,6 +451,19 @@ which results in
 # Install Gollum for for Preview
 sudo apt-get -y install libicu-dev
 gem install gollum rdiscount github-markdown charlock_holmes
+
+
+# Install gh-md-toc  from https://github.com/ekalinin/github-markdown-toc
+
+mkdir ~/bin
+wget https://raw.githubusercontent.com/ekalinin/github-markdown-toc/master/gh-md-toc -o ~/bin/gh-md-toc
+chmod a+x ~/bin/gh-md-toc
+
+if  ! -x ~/bin/gh-md-toc  ; then
+  # Only works on GNU systems? Beware Mac users
+  printf '\n# Added for install of gh-md-toc %(%F)T\nPATH=~/bin:$PATH\n' >> ~/.bashrc
+  echo "PATH updated. Please restart terminal session"
+fi
 
 ```
 
