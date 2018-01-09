@@ -1,26 +1,11 @@
-digraph dfd{    
-        node[shape=record]
-        code [label="| Program Code"];
-        exe [label="| Executable Program"];
-        text [label="| Source Text"];
-        diagrams [label="| Source Diagrams"];
-        pictures [label="| Display Images"];
-        markdown [label="| Markdown"];
-        sed [label="Stream Editor" shape=ellipse];
-        build [label="Program Builder" shape=ellipse];
-        m4 [label="Macro Processor" shape=ellipse];
+m4_changequote([[, ]])
+digraph dfd{
+        markdown [label="| Markdown" shape=record];
+        pictures [label="| Display Images" shape=record];
+
         toc [label="Generate Table of Contents" shape=ellipse];
-        diatools [label="Diagramming Tools" shape=ellipse];
-        pandoc [label="Document Processor" shape=ellipse];
-        text -> m4;
-        code -> sed;
-        sed -> m4 [label="Code\nFragment"];
-        exe -> m4 [label="Program\nOutput"];
-        m4 -> pandoc ;
-        diagrams -> diatools;
         diatools -> pictures;
         pandoc -> markdown;
         toc -> markdown [style=dotted];
-        code -> build [style=dotted];
-        build -> exe [style=dotted];
+m4_include([[images/commonProcess.gv]])
 }

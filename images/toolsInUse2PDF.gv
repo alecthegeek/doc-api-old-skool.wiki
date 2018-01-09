@@ -1,23 +1,7 @@
+m4_changequote([[, ]])
 digraph dfd{    
-        node[shape=record]
-        code [label="| Program Code"];
-        exe [label="| Executable Program"];
-        text [label="| Documetation Text"];
-        diagrams [label="| Source Diagrams"];
-        pdf [label="| PDF"];
-        sed [label="Stream Editor" shape=ellipse];
-        build [label="Program Builder" shape=ellipse];
-        m4 [label=" Macro Processor" shape=ellipse];
-        diatools [label="Diagramming Tools" shape=ellipse];
-        pandoc [label="Document Processor" shape=ellipse];
-        code -> sed;
-        sed -> m4 [label="Code\nFragment"]; 
-        text -> m4
-        exe -> m4 [label="Program\nOutput"];
-        m4 -> pandoc
-        diagrams -> diatools
+        pdf [label="| PDF" shape=record];
         diatools -> pandoc
         pandoc -> pdf
-        code -> build [style=dotted];
-        build -> exe [style=dotted];
+m4_include([[images/commonProcess.gv]])
 }

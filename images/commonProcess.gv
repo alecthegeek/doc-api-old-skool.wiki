@@ -1,0 +1,23 @@
+        node[shape=ellipse]
+        m4 [label="Macro Processor"];
+        sed [label="Stream Editor"];
+        diatools [label="Diagramming Tools"];
+        build [label="Program Builder"];
+        pandoc [label="Document Processor"];
+        exe [label="Executable Program"];
+
+        node[shape=record]
+
+        text [label="| Documention Text"];
+        code [label="| Program Code"];
+        diagrams [label="| Source Diagrams"];
+
+        code -> build [style=dotted];
+        build -> exe [style=dotted];
+        text -> m4;
+        code -> sed;
+        sed -> m4 [label="Code\nFragment"];
+        exe -> m4 [label="Program\nOutput"];
+        m4 -> pandoc ;
+        diagrams -> diatools;
+

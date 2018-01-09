@@ -1,0 +1,43 @@
+@startuml
+
+
+collections Clients
+participant Server
+database Database
+
+
+activate Clients
+Clients -> Server: authApp(id, secret)
+
+activate Server
+Server --> Database: Query
+Server <-- Database: Data
+
+alt Success
+  Clients <- Server: sessionID
+
+else Failure
+  Clients <- Server: XML-RPC Fault
+end
+
+deactivate Server
+
+
+Clients -> Server: getActiveUserUUID(sesssionID, userName)
+
+activate Server
+Server --> Database: Query
+Server <-- Database: Data
+
+alt Success
+  Clients <- Server: UUID
+
+else Failure
+  Clients <- Server: XML-RPC Fault
+end
+
+deactivate Server
+deactivate Clients
+
+@enduml
+

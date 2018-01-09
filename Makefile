@@ -1,4 +1,4 @@
-PROJECT:=LCA2018
+PROJECT:=lca2018
 CURRENT_BRANCH=master
 
 .SUFFIXES:
@@ -7,39 +7,41 @@ CURRENT_BRANCH=master
 ifeq ("$(OS)","Windows_NT")  # from env
   ${error Windows not supported}
 else
-  UNAME_O := ${shell uname -o}
+  UNAME_O := ${shell uname -s}
   ifneq (,${findstring Linux,$(UNAME_O)})
-		GOLLUM:=[g]ollum
+    GOLLUM:=[g]ollum
     OPEN:=/usr/bin/xdg-open
   else ifneq (,${findstring Darwin,$(UNAME_O)})
-		GOLLUM:=[p]uma  # Different name on macOS
+    GOLLUM:=[p]uma  # Different name on macOS
     OPEN:=/usr/bin/open
   else
     ${error $(UNAME_O) not supported}
   endif
 endif
 
+
 FREEPLANE_2_PNG:=/Applications/Freeplane.app/Contents/Java/freeplane.sh -S -XExport2png_on_selected_node
-PANDOC_FLAGS:=--number-sections -s -f markdown+startnum+smart
+
+PANDOC_FLAGS:=--number-sections --standalone -f markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos
+PANDOC_MD_FLAGS:=$(PANDOC_FLAGS) -t gfm --template=template.markdown
+DOCUMENTCLASS:=article
+PANDOC_PDF_FLAGS:=$(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --toc
 
 THISMAKEFILE:=$(lastword $(MAKEFILE_LIST))
 
-DOCUMENTCLASS:=article
+IMAGES:=images/$(PROJECT).png images/toolsInUse2PDF.png images/toolsInUse2GitHub.png images/sequence.png
 
-IMAGES:=images/$(PROJECT).png images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
-
-pdf: $(PROJECT).pdf # Default target
+pdf: $(PROJECT).pdf $(IMAGES) $(THISMAKEFILE) # Default target
 all: pdf html
 
 html: $(PROJECT).html $(IMAGES) $(THISMAKEFILE)
 pmd: $(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 plain: $(PROJECT).txt $(IMAGES) $(THISMAKEFILE)
 word: $(PROJECT).docx $(IMAGES) $(THISMAKEFILE)
-wiki: Home.md tools.md $(IMAGES) $(THISMAKEFILE) #TODO
+wiki: Home.md
 
 clean:
-	@-rm -vf $(PROJECT).{pdf,html,pmd,docx} tools.md Home.md $(IMAGES)
-
+	@-rm -vf $(PROJECT).{pdf,html,pmd,docx} Home.md images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
 
 $(PROJECT).pmd: $(IMAGES) $(THISMAKEFILE)
 
@@ -52,8 +54,8 @@ images/$(PROJECT).png: ../filerepo/$(PROJECT).mm
 	$(FREEPLANE_2_PNG) $<
 	mv $(basename $<).png $@
 
-images/%.png: images/%.gv
-	dot -Tpng $< -o $@
+images/%.png: images/%.gv images/commonProcess.gv $(THISMAKEFILE)
+	m4 -P $< | dot -Tpng -o $@
 	git add $@
 	-git commit -m "Make committed $@"
 
@@ -65,28 +67,30 @@ images/%.png: images/%.plantuml
 wc: $(PROJECT).pmd
 	@echo Word count: $$(pandoc $(PANDOC_FLAGS) -t plain  $< | wc -w)
 
-%.docx: %.pmd $(IMAGES) $(THISMAKEFILE)
-	pandoc $(PANDOC_FLAGS) $< -o $@
+$(PROJECT).docx: $(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
+	pandoc $(PANDOC_FLAGS) --toc $< -o $@
 
-%.txt: %.pmd $(THISMAKEFILE)
+$(PROJECT).txt: $(PROJECT).pmd $(THISMAKEFILE)
 	pandoc $(PANDOC_FLAGS) -t plain $< -o $@
 
-# Create a PDF from one of more Makrdown files
-%.pdf: tools.pmd Home.md $(IMAGES) $(THISMAKEFILE) 
-	pandoc $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --toc Home.md tools.pmd -o $@
+# Create a PDF from Pandoc Markdown file
+$(PROJECT).pdf: $(PROJECT).pmd $(IMAGES) $(THISMAKEFILE) 
+	pandoc $(PANDOC_PDF_FLAGS) $< -o $@
 
-%.html: %.pmd $(IMAGES) $(THISMAKEFILE)
+$(PROJECT).html: $(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 	pandoc $(PANDOC_FLAGS) $< -o $@
 
-%.md: %.pmd $(THISMAKEFILE)
-	pandoc $(PANDOC_FLAGS) $< -o $@
-	git add $@
-	-git commit -m "Make committed $@"
+# Create a GitHub markdown file by running Pandoc. Then create TOC.
+Home.md: $(PROJECT).pmd  $(IMAGES) template.markdown $(THISMAKEFILE)
+	pandoc $(PANDOC_MD_FLAGS) -o $@ $<
+	gh-md-toc $@ > _Sidebar.md
+	git add $@ _Sidebar.md
+	-git commit -m "Make committed $@ and TOC file"
 
 preview: wiki
 	ps -u $(USER) | awk '/$(GOLLUM)/ {print("kill " $$2)}'; \
 	gollum --ref $(CURRENT_BRANCH) > /tmp/gollum.log 2>&1 & \
 	echo Starting gollum; \
-	sleep 5; \
+	sleep 4; \
 	$(OPEN) http://localhost:4567/
 
