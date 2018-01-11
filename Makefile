@@ -2,7 +2,7 @@ PROJECT:=Article
 CURRENT_BRANCH=master
 
 .SUFFIXES:
-.PHONY: clean all wc pdf html plain pmd wiki preview
+.PHONY: clean all wc pdf html plain pmd wiki preview publish
 
 ifeq ("$(OS)","Windows_NT")  # from env
   ${error Windows not supported}
@@ -36,6 +36,12 @@ pmd: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 plain: $(PROJECT).txt $(IMAGES) $(THISMAKEFILE)
 word: $(PROJECT).docx $(IMAGES) $(THISMAKEFILE)
 wiki: article/$(PROJECT).md article/_Sidebar.md
+publish: wiki
+
+
+publish:
+	git commit -m "About to publish"
+	git push
 
 clean:
 	@-rm -vf $(PROJECT).{pdf,html,pmd,docx} article/$(PROJECT).md images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
@@ -72,18 +78,18 @@ $(PROJECT).pdf: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 $(PROJECT).html: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 	pandoc $(PANDOC_FLAGS) $< -o $@
 
-# Create a GitHub markdown file by running Pandoc. Then create TOC.
+# Create a GitHub markdown file by running Pandoc
 article/$(PROJECT).md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
 	pandoc $(PANDOC_MD_FLAGS) -o $@ $<
 	git add $@ 
-	-git commit -m "Make committed $@"
 
+# If main artcle updated regen the TOC
 article/_Sidebar.md: article/$(PROJECT).md
 	gh-md-toc $< > $@
 	git add $@
-	-git commit -m "Make committed TOC file for $<"
 
 preview: wiki
+	git commit -m "Committed for preview"
 	ps -u $(USER) | awk '/$(GOLLUM)/ {print("kill " $$2)}'; \
 	gollum --ref $(CURRENT_BRANCH) > /tmp/gollum.log 2>&1 & \
 	echo Starting gollum; \

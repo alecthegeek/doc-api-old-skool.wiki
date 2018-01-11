@@ -90,7 +90,9 @@ Under the following terms:
     technological measures that legally restrict others from doing
     anything the license permits.
 
-Please see the LICENSE file on in the source repository \#TODO Add link
+Please see the
+[LICENSE](https://github.com/alecthegeek/doc-api-old-skool/blob/master/LICENSE)
+file on in the source repository.
 
 # Why is API documentation important?
 
@@ -202,9 +204,9 @@ international audiences. For example:
     For example lists, paragraphs and sections
   - Avoid culturally specific material, such as idioms, jokes etc.
 
-Further suggestions and guidelines below \#TODO Add Xref. You will need
-to exercise judgement on what is appropriate for your current and future
-audiences.
+Further suggestions and guidelines [below](#further-reading). You will
+need to exercise judgement on what is appropriate for your current and
+future audiences.
 
 ## Keeping the material Accurate and Complete
 
@@ -428,7 +430,7 @@ $(PROJECT).pdf: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 The commands to create a file of markdown, instead of a PDF file, are
 slightly different.
 
-    # Create a GitHub markdown file by running Pandoc. Then create TOC.
+    # Create a GitHub markdown file by running Pandoc
     article/$(PROJECT).md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
         pandoc $(PANDOC_MD_FLAGS) -o $@ $<
 
@@ -648,8 +650,9 @@ directive
 m4_esyscmd([[sed -ne '/xmlrpc.client.Fault/{p;n;p;n;p;n;p;n;q}' ../filerepo/src/client1.py]])
 ```
 
-This is not super elegant, but solves the problem of just extracting the
-1st block for this exception.
+This is not super elegant, but solves the problem of only extracting the
+1st exception block. Remember that this code contains multiple tests for
+the same exception.
 
 # Alternative Approaches
 
@@ -721,11 +724,22 @@ gem install gollum rdiscount github-markdown charlock_holmes
 
 ## Managing the GitHub wiki Content
 
-The remarks are specific to GitHub markdown content. The apporach is
-similiar for the other content formats that GitHub supports. Please
-refer to the GitHib docs
-https://help.github.com/articles/adding-and-editing-wiki-pages-locally/
-\#TODO Add linke
+### Supported Markup
+
+The examples here are specific to GitHub flavoured markdown. The
+apporach is similiar for the other content formats that GitHub supports.
+Please refer to the GitHib
+[docs](https://help.github.com/articles/adding-and-editing-wiki-pages-locally/)
+for more information.
+
+### Creating a table of contents
+
+It’s often convicenent to add a table of contents to larger wiki pages.
+This can be placed in a file `_Sidebar.md` in the same subdirectory as
+the wiki page. *NOTE* The sidebar content is shared across all files in
+the directory and any subdiretories that do not conrain a `_Sidebade.md`
+file. This can place contraints on how to lay out the file content of
+your wiki.
 
 # Further Reading
 
@@ -742,3 +756,5 @@ https://help.github.com/articles/adding-and-editing-wiki-pages-locally/
     good advice.
   - \[ASD Simplified Technical
     English\](https://www.techscribe.co.uk/techw/asd-simplified-technical-english.htm
+  - [Rocking the docs: improving Mycroft’s
+    documentation](https://mycroft.ai/blog/improving-mycrofts-documentation/)

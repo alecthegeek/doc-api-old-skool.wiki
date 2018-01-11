@@ -80,7 +80,7 @@ Under the following terms:
 
 * No additional restrictions — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
 
-Please see the LICENSE file on in the source repository #TODO Add link
+Please see the [LICENSE](https://github.com/alecthegeek/doc-api-old-skool/blob/master/LICENSE) file on in the source repository.
 
 # Why is API documentation important?
 
@@ -176,7 +176,7 @@ Make sure your textual information follows good practice guidelines for internat
 * Use white space to make the structure of your documentation obvious. For example lists, paragraphs and sections
 * Avoid culturally specific material, such as idioms, jokes etc.
 
-Further suggestions and guidelines below #TODO Add Xref. You will need to exercise judgement on what is appropriate
+Further suggestions and guidelines [below](#further-reading). You will need to exercise judgement on what is appropriate
 for your current and future audiences.
 
 
@@ -539,7 +539,8 @@ Our API call return three classes of error
 How do we deal with them?
 
 ```python
-m4_esyscmd([[sed -ne '/xmlrpc.client.Fault/{p;n;p;n;p;n;p;n;q}' ../filerepo/src/client1.py]])
+m4_esyscmd([[sed -ne '/xmlrpc.client.Fault/{p;n;p;n;p;n;p;n;q}' \
+                                        ../filerepo/src/client1.py]])
 ```
 
 M4 directive
@@ -548,8 +549,9 @@ M4 directive
 [[m4_esyscmd([[sed -ne '/xmlrpc.client.Fault/{p;n;p;n;p;n;p;n;q}' ../filerepo/src/client1.py]])]]
 ```
 
-This is not super elegant, but solves the problem of just extracting the 1st block for this exception.
-
+This is not super elegant, but solves the problem of only extracting the 1st
+exception block. Remember that this code contains multiple tests for the same
+exception.
 
 # Alternative Approaches
 
@@ -606,9 +608,25 @@ m4_esyscmd([[sed -ne '/Install Gollum/,+4p' ../filerepo/toolSetup.sh]])
 
 ## Managing the GitHub wiki Content
 
+### Supported Markup 
 
-The remarks are specific to GitHub markdown content. The apporach is similiar for the other content formats that GitHub supports.
-Please refer to the GitHib docs https://help.github.com/articles/adding-and-editing-wiki-pages-locally/ #TODO Add linke
+The examples here are specific to GitHub flavoured markdown.
+The apporach is similiar for the other content formats that GitHub supports.
+Please refer to the GitHib
+[docs](https://help.github.com/articles/adding-and-editing-wiki-pages-locally/)
+for more information.
+
+### Creating a table of contents
+
+
+It's often convicenent to add a table of contents to larger wiki pages. This can be
+placed in a file `_Sidebar.md` in the same subdirectory as the wiki page.
+*NOTE* The sidebar content is shared across all files in the directory and
+any subdiretories that do not conrain a `_Sidebade.md` file. This can place
+contraints on how to lay out the file content of your wiki. 
+
+
+
 
 
 
@@ -620,3 +638,4 @@ Please refer to the GitHib docs https://help.github.com/articles/adding-and-edit
 * The [Economist Style Guide](https://shop.economist.com/products/style-guide)
 * [WRITING FOR A GLOBAL AUDIENCE – 25 DO’S AND DON’TS](https://www.globalme.net/blog/writing-for-a-global-audience-25-dos-and-donts). Actually written about making text easier to translate, but still good advice.
 * [ASD Simplified Technical English](https://www.techscribe.co.uk/techw/asd-simplified-technical-english.htm
+* [Rocking the docs: improving Mycroft's documentation](https://mycroft.ai/blog/improving-mycrofts-documentation/)
