@@ -429,7 +429,7 @@ The commands to create a file of markdown, instead of a PDF file, are
 slightly different.
 
     # Create a GitHub markdown file by running Pandoc. Then create TOC.
-    article/Home.md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
+    article/$(PROJECT).md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
         pandoc $(PANDOC_MD_FLAGS) -o $@ $<
 
 Note:
