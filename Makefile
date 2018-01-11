@@ -35,7 +35,7 @@ html: $(PROJECT).html $(IMAGES) $(THISMAKEFILE)
 pmd: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 plain: $(PROJECT).txt $(IMAGES) $(THISMAKEFILE)
 word: $(PROJECT).docx $(IMAGES) $(THISMAKEFILE)
-wiki: article/Home.md
+wiki: article/Home.md article/_Sidebar.md
 
 clean:
 	@-rm -vf $(PROJECT).{pdf,html,pmd,docx} article/Home.md images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
