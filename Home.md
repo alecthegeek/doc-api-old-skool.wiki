@@ -4,7 +4,7 @@ This repo documents a possible approach to creating and maintaining API document
 
 It was originally developed for LCA 2018 based on work done at PaperCut Software International
 
-* Long form [[article]] that explains why and how
+* Long form [[Article]] that explains why and how
 * Introductory slides
 
 

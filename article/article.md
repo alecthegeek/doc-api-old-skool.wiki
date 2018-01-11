@@ -21,8 +21,6 @@ This article was originally presented at Linux Conf AU 2018 during the
 Developer’s Miniconf
 ```
 
-[[_TOC_]]
-
 # Introduction
 
 ![A Clever Meme](images/meme.jpg

@@ -1,4 +1,4 @@
-PROJECT:=article
+PROJECT:=Article
 CURRENT_BRANCH=master
 
 .SUFFIXES:
@@ -35,10 +35,10 @@ html: $(PROJECT).html $(IMAGES) $(THISMAKEFILE)
 pmd: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 plain: $(PROJECT).txt $(IMAGES) $(THISMAKEFILE)
 word: $(PROJECT).docx $(IMAGES) $(THISMAKEFILE)
-wiki: article/Home.md article/_Sidebar.md
+wiki: article/$(PROJECT).md article/_Sidebar.md
 
 clean:
-	@-rm -vf $(PROJECT).{pdf,html,pmd,docx} article/Home.md images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
+	@-rm -vf $(PROJECT).{pdf,html,pmd,docx} article/$(PROJECT).md images/toolsInUse2PDF.png images/toolsInUse2GitHub.png
 
 article/$(PROJECT).pmd: $(IMAGES) $(THISMAKEFILE)
 
@@ -73,12 +73,12 @@ $(PROJECT).html: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 	pandoc $(PANDOC_FLAGS) $< -o $@
 
 # Create a GitHub markdown file by running Pandoc. Then create TOC.
-article/Home.md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
+article/$(PROJECT).md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
 	pandoc $(PANDOC_MD_FLAGS) -o $@ $<
 	git add $@ 
 	-git commit -m "Make committed $@"
 
-article/_Sidebar.md: article/Home.md
+article/_Sidebar.md: article/$(PROJECT).md
 	gh-md-toc $< > $@
 	git add $@
 	-git commit -m "Make committed TOC file for $<"
