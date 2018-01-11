@@ -608,7 +608,7 @@ m4_esyscmd([[sed -ne '/Install Gollum/,+4p' ../filerepo/toolSetup.sh]])
 
 
 The remarks are specific to GitHub markdown content. The apporach is similiar for the other content formats that GitHub supports.
-Please refer to the GitHib docs #TODO Add linke
+Please refer to the GitHib docs https://help.github.com/articles/adding-and-editing-wiki-pages-locally/ #TODO Add linke
 
 
 
