@@ -4,7 +4,6 @@ Table of Contents
 
    * [Introduction](#introduction)
       * [Acknowledgment](#acknowledgment)
-      * [Copyright and License](#copyright-and-license)
    * [Why is API documentation important?](#why-is-api-documentation-important)
    * [Who are we writing our documentation for?](#who-are-we-writing-our-documentation-for)
    * [What do we need to create?](#what-do-we-need-to-create)
@@ -13,6 +12,9 @@ Table of Contents
       * [Keep the Documentation Current](#keep-the-documentation-current)
    * [How can we create, maintain and manage this content?](#how-can-we-create-maintain-and-manage-this-content)
       * [Content Format and Text Manipulation](#content-format-and-text-manipulation)
+      * [Creating and managing textual content](#creating-and-managing-textual-content)
+      * [To create and manage diagrams and pictures](#to-create-and-manage-diagrams-and-pictures)
+      * [Specific tool suggestions](#specific-tool-suggestions)
       * [Tool Setup](#tool-setup)
       * [Using the tools](#using-the-tools)
       * [Setting up a Makefile](#setting-up-a-makefile)
@@ -24,5 +26,6 @@ Table of Contents
          * [Supported Markup](#supported-markup)
          * [Creating a table of contents](#creating-a-table-of-contents)
    * [Further Reading](#further-reading)
+      * [Copyright and License](#copyright-and-license)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
