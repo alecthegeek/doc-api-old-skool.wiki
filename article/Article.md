@@ -22,7 +22,7 @@ This article was originally presented at Linux Conf AU 2018
 
 # Introduction
 
-![A Clever Meme](images/meme.jpg
+![A Clever Meme](/images/meme.jpg
 "One Does Not Simply Generate API Docs")  
 
 API developers need to provide their community with good quality API
@@ -230,7 +230,7 @@ There are four core policies to support this:
     manual process as possible
 3.  Don’t repeat content – in particular reuse existing program code and
     the results of running those programs
-4.  Know when to be to break the policy in order to be effective
+4.  Know when to be to ignore the policies in order to be effective
 
 ## Creating and managing textual content
 
