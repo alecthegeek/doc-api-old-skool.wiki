@@ -125,7 +125,7 @@ API documentation must be:
 
 ## Make the Documentation Useful and Easy To Understand
 
-![We don’t like walls of text](./images/batmanrobinholywalloftext.jpg)
+![We don’t like walls of text](batmanrobinholywalloftext.jpg)
 
 **Solid walls of text are hard to digest**
 
@@ -415,7 +415,7 @@ Now creating a PDF from a pandoc file
 
 ``` 
 # Create a PDF from Pandoc Markdown file
-$(PROJECT).pdf: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE) 
+article/$(PROJECT).pdf: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE) 
     pandoc $(PANDOC_PDF_FLAGS) $< -o $@
 
 ```
@@ -432,10 +432,10 @@ case:
 
     PANDOC_MD_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    -t gfm --template=_template.markdown
+    --resource-path=./images -t gfm --template=_template.markdown
     PANDOC_PDF_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    -V documentclass=article --toc
+    --resource-path=./images -V documentclass=article --toc
 
 We can create images from Plantuml file as follows:
 
