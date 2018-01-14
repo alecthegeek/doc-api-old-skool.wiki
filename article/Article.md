@@ -22,8 +22,7 @@ This article was originally presented at Linux Conf AU 2018
 
 # Introduction
 
-![A Clever Meme](/images/meme.jpg
-"One Does Not Simply Generate API Docs")  
+![A Clever Meme](meme.jpg "One Does Not Simply Generate API Docs")  
 
 API developers need to provide their community with good quality API
 documents that are current, correct and useful. Just throwing an API
@@ -391,7 +390,7 @@ The steps (see figure [2](#fig:makeMD)) to create a set of markdown
 files is very similar, but the images are not embedded in the final
 output file.
 
-![Figure 2: Creating GitHub wiki files](/images/toolsInUse2GitHub.png)
+![Figure 2: Creating GitHub wiki files](toolsInUse2GitHub.png)
 
 From the above diagrams, it’s pretty obvious that this whole process is
 complex and needs to be automated. You can use whatever build tool you
@@ -415,7 +414,7 @@ Now creating a PDF from a pandoc file
 
 ``` 
 # Create a PDF from Pandoc Markdown file
-article/$(PROJECT).pdf: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE) 
+$(PROJECT).pdf: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE) 
     pandoc $(PANDOC_PDF_FLAGS) $< -o $@
 
 ```
@@ -432,11 +431,10 @@ case:
 
     PANDOC_MD_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    -t gfm --template=_template.markdown
+    --resource-path=images -t gfm --template=_template.markdown
     PANDOC_PDF_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    -V documentclass=article --toc 
-    --resource-path=/Users/alec/AlecProjects/lca2018/wiki
+    --resource-path=images -V documentclass=article --toc
 
 We can create images from Plantuml file as follows:
 
