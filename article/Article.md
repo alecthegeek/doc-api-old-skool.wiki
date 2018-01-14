@@ -22,7 +22,8 @@ This article was originally presented at Linux Conf AU 2018
 
 # Introduction
 
-![A Clever Meme](meme.jpg "One Does Not Simply Generate API Docs")  
+![A Clever Meme](/images/meme.jpg
+"One Does Not Simply Generate API Docs")
 
 API developers need to provide their community with good quality API
 documents that are current, correct and useful. Just throwing an API
@@ -124,7 +125,7 @@ API documentation must be:
 
 ## Make the Documentation Useful and Easy To Understand
 
-![We don’t like walls of text](batmanrobinholywalloftext.jpg)
+![We don’t like walls of text](/images/batmanrobinholywalloftext.jpg)
 
 **Solid walls of text are hard to digest**
 
@@ -384,13 +385,13 @@ final documents.
 
 Figure [1](#fig:makePDF) shows the steps to create a simple PDF file
 
-![Figure 1: Creating a PDF file](toolsInUse2PDF.png)
+![Figure 1: Creating a PDF file](/images/toolsInUse2PDF.png)
 
 The steps (see figure [2](#fig:makeMD)) to create a set of markdown
 files is very similar, but the images are not embedded in the final
 output file.
 
-![Figure 2: Creating GitHub wiki files](toolsInUse2GitHub.png)
+![Figure 2: Creating GitHub wiki files](/images/toolsInUse2GitHub.png)
 
 From the above diagrams, it’s pretty obvious that this whole process is
 complex and needs to be automated. You can use whatever build tool you
@@ -424,7 +425,7 @@ slightly different.
 
     # Create a GitHub markdown file by running Pandoc
     article/$(PROJECT).md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
-        pandoc $(PANDOC_MD_FLAGS) -o $@ $<
+        sed -Ee 's/^(!\^+\]\()/\1\/$(IMAGE_DIR)\//' $< | \
 
 Note that the flags passed to Pandoc are slightly different in each
 case:
