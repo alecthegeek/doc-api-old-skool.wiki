@@ -400,7 +400,7 @@ want, I use [GNU Make](https://www.gnu.org/software/make/).
 ## Setting up a Makefile
 
 So from figure [1](#fig:makePDF) we can see some of the steps we need to
-automate the generation of uut various documentation artifacts.
+automate the generation of various documentation artifacts.
 
 Creating a file of Pandoc markdown from M4 macro text
 
@@ -449,18 +449,21 @@ However there are two important pieces missing:
   - Extracting specific lines from files to include their contents in
     the documentation using a stream editor.
 
+M4 handles this for us and the details are outlines below.
+
 It would also be useful to get a word count by creating plain text
 output and then running that through `wc -w`.
 
-wc: article/$(PROJECT).pmd @echo Word count: $$(pandoc $(PANDOC\_FLAGS)
--t plain $\< | wc -w)
-
-M4 handles this for us.
+``` bash
+wc: article/$(PROJECT).pmd
+    @echo Word count: $$(pandoc $(PANDOC_FLAGS) -t plain  $< | wc -w)
+```
 
 # M4 macro processor.
 
-M4 specific commands it modifies the input before copying everything to
-the output.
+M4 is so central to the workflow used here that it’s worth showing some
+additional details. Remember that M4 copies it’s input to it’s output,
+but modifies the content in response to the directives it encounters.
 
 For example to copy the installation steps for the Gollum wiki server
 into this document I add the following
