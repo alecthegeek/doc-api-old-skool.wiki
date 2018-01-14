@@ -22,7 +22,7 @@ This article was originally presented at Linux Conf AU 2018
 
 # Introduction
 
-![A Clever Meme](/images/meme.jpg
+![A Clever Meme](./images/meme.jpg
 "One Does Not Simply Generate API Docs")  
 
 API developers need to provide their community with good quality API
@@ -125,7 +125,7 @@ API documentation must be:
 
 ## Make the Documentation Useful and Easy To Understand
 
-![We don’t like walls of text](images/batmanrobinholywalloftext.jpg)
+![We don’t like walls of text](./images/batmanrobinholywalloftext.jpg)
 
 **Solid walls of text are hard to digest**
 
@@ -278,23 +278,24 @@ along the way. This is very useful to insert additional content into the
 documentation. For instance
 
   - source code
-  - the output from running the sample sultions.
+  - output from running sample sultions.
 
 This content can be greatly enhanced by the power of the Bash script
-engine and the rich set of UNIX text processing tools managed via the
+engine and the rich set of UNIX text processing tools, managed via the
 macro processor.
 
-Additionally it allows the developer to define macros to automate a
-common action, e.g. apply some specific Markdown formatting, that can be
-applied repeatedly. This reduces maintenance when something needs to be
-changed
+Additionally a macro processor allows the developer to define macros to
+automate a common action, e.g. apply some specific Markdown formatting,
+that can be applied repeatedly. This reduces maintenance when some
+common aspect of the documentation (e.g. code formatting style) needs to
+be changed.
 
 ## To create and manage diagrams and pictures
 
 Most packages will allow the user to edit pictures in some source
 format. It’s then usually required to export the image into a png of
-jpeg file. Ideally exporting the image files can be done from the
-command line and automated via a build tool.
+jpeg file for instance. Ideally exporting the image files can be done
+from the command line and automated via a build tool.
 
 Even better are diagramming tools that take text files and turn them
 into images. Not only are they easier to manage but they can be modifed
@@ -309,9 +310,9 @@ choices depending on your needs and experience.
   - Macro Processing: [GNU M4](https://www.gnu.org/software/m4/m4.html)
 
   - Diagramming: [Plantuml](http://plantuml.com/) is a useful
-    diagramming tool that can create a number of useful diagrams, e,g
-    Sequence diagrams, class diagrams, etc. An simple example is given
-    in the
+    diagramming tool that can create a number of useful diagrams, for
+    example sequence diagrams, class diagrams, etc. An simple example is
+    given in the
     [demo](https://github.com/alecthegeek/doc-api-old-skool/blob/87fead6c6c589534bfce2682561fe73815079e29/demo/demo3#L10).
     
     Other drawing tools you may consider include:
@@ -322,12 +323,12 @@ choices depending on your needs and experience.
       - [ImageMagick](https://www.imagemagick.org/)
 
   - Text Formatting: [Pandoc](https://pandoc.org) - a sophisticated tool
-    to create output documents from markdown text In our example, we are
-    going to use Pandoc Markdown as our source format and output HTML,
+    to create output documents from markdown text. In our example,
+    Pandoc Markdown is our source format and output created in HTML,
     pdf, and GitHub Markdown as needed. The other advantage with Pandoc
     is that if we currently have internal API documentation written in
-    tools like MS Word we can export it to Markdown format when starting
-    our documentation project.
+    tools like MS Word we can export it to a Markdown format when
+    starting our documentation project.
 
   - Build Automation: [GNU Make](https://www.gnu.org/software/make/) -
     Automates the documentation build and makes it easier to run the
@@ -358,8 +359,8 @@ pip install --upgrade --pre pandoc-figno
 
 ```
 
-A complete example setup script, \[`toolSetup.sh`\]
-https://github.com/alecthegeek/doc-api-old-skool/blob/master/toolSetup.sh),
+A complete example setup script,
+`[toolSetup.sh](https://github.com/alecthegeek/doc-api-old-skool/blob/master/toolSetup.sh)`,
 is provided.
 
 ## Using the tools
@@ -375,8 +376,8 @@ Documentation assets can be of various types
 and by using a tool such as Pandoc we can create different publication
 formats.
 
-  - Multiple HTML or markdown pages
-  - One large HTML file
+  - Multiple markdown pages
+  - Single HTML file
   - PDF document or other format for publication
 
 Here are some examples of how you can use the tools to generate your
@@ -384,13 +385,13 @@ final documents.
 
 Figure [1](#fig:makePDF) shows the steps to create a simple PDF file
 
-![Figure 1: Creating a PDF file](images/toolsInUse2PDF.png)
+![Figure 1: Creating a PDF file](./images/toolsInUse2PDF.png)
 
-The steps, see figure [2](#fig:makeMD), to create a set of markdown
+The steps (see figure [2](#fig:makeMD)) to create a set of markdown
 files is very similar, but the images are not embedded in the final
 output file.
 
-![Figure 2: Creating GitHub wiki files](images/toolsInUse2GitHub.png)
+![Figure 2: Creating GitHub wiki files](./images/toolsInUse2GitHub.png)
 
 From the above diagrams, it’s pretty obvious that this whole process is
 complex and needs to be automated. You can use whatever build tool you
