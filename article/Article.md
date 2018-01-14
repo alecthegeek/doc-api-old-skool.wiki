@@ -432,10 +432,11 @@ case:
 
     PANDOC_MD_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    --resource-path=. -t gfm --template=_template.markdown
+    -t gfm --template=_template.markdown
     PANDOC_PDF_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    --resource-path=. -V documentclass=article --toc
+    -V documentclass=article --toc 
+    --resource-path=/Users/alec/AlecProjects/lca2018/wiki
 
 We can create images from Plantuml file as follows:
 
