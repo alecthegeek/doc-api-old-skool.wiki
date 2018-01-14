@@ -425,22 +425,22 @@ slightly different.
 
     # Create a GitHub markdown file by running Pandoc
     article/$(PROJECT).md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
-        sed -Ee 's/^(!\^+\]\()/\1\/$(IMAGE_DIR)\//' $< | \
+        # Fix the image links
 
 Note that the flags passed to Pandoc are slightly different in each
 case:
 
     PANDOC_MD_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    --resource-path=images -t gfm --template=_template.markdown
+    -t gfm --template=_template.markdown
     PANDOC_PDF_FLAGS := --number-sections --standalone -f 
     markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    --resource-path=images -V documentclass=article --toc
+    -V documentclass=article --toc --resource-path=images
 
 We can create images from Plantuml file as follows:
 
-``` 
-```
+    images/%.png: images/%.plantuml $(THISMAKEFILE)l
+        plantuml -tpng $<
 
 However there are two important pieces missing:
 
