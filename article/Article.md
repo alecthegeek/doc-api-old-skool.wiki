@@ -22,7 +22,7 @@ This article was originally presented at Linux Conf AU 2018
 
 # Introduction
 
-![A Clever Meme](/images/meme.jpg
+/![A Clever Meme](/images/meme.jpg
 "One Does Not Simply Generate API Docs")
 
 API developers need to provide their community with good quality API
@@ -125,7 +125,7 @@ API documentation must be:
 
 ## Make the Documentation Useful and Easy To Understand
 
-![We don’t like walls of text](/images/batmanrobinholywalloftext.jpg)
+/![We don’t like walls of text](/images/batmanrobinholywalloftext.jpg)
 
 **Solid walls of text are hard to digest**
 
@@ -383,15 +383,15 @@ formats.
 Here are some examples of how you can use the tools to generate your
 final documents.
 
-Figure [1](#fig:makePDF) shows the steps to create a simple PDF file
+Figure {@fig:makePDF} shows the steps to create a simple PDF file
 
-![Figure 1: Creating a PDF file](/images/toolsInUse2PDF.png)
+/![Creating a PDF file](/images/toolsInUse2PDF.png)
 
-The steps (see figure [2](#fig:makeMD)) to create a set of markdown
-files is very similar, but the images are not embedded in the final
-output file.
+The steps (see figure {@fig:makeMD}) to create a set of markdown files
+is very similar, but the images are not embedded in the final output
+file.
 
-![Figure 2: Creating GitHub wiki files](/images/toolsInUse2GitHub.png)
+/![Creating GitHub wiki files](/images/toolsInUse2GitHub.png)
 
 From the above diagrams, it’s pretty obvious that this whole process is
 complex and needs to be automated. You can use whatever build tool you
@@ -399,7 +399,7 @@ want, I use [GNU Make](https://www.gnu.org/software/make/).
 
 ## Setting up a Makefile
 
-So from figure [1](#fig:makePDF) we can see some of the steps we need to
+So from figure {@fig:makePDF} we can see some of the steps we need to
 automate the generation of various documentation artifacts.
 
 Creating a file of Pandoc markdown from M4 macro text
@@ -489,7 +489,9 @@ Couple of tips for using `m4`
     It makes quoting arguments easier, especially when dealing with
     commands passed to the shell.
 
-You can look in the source file for this content to see how this is done
+You can look in the [source
+file](https://raw.githubusercontent.com/wiki/alecthegeek/doc-api-old-skool/article/Article.m4)
+for this article to see how this is done
 
 ## The Gory Details\! Using M4 and Sed
 
@@ -560,7 +562,7 @@ for instance Gawk, Perl or Python.
 Line 8-10 is a short Python script that extracts the `__doc__` attribute
 on each API method. Again this is another language specific feature and
 requires that developers keep the doc strings current and accurate. But
-that do that anyway, right?
+they do that anyway, right?
 
 Line 6 just prints out the method name nicely formatted so that the
 docstring can be added
@@ -605,6 +607,8 @@ session with the server
 ``` bash
 m4_esyscmd([[sed -ne '/proxy.authApp/p' ../filerepo/src/client1.py]])
 ```
+
+inserts the Python code
 
 ``` python
     sessionID = proxy.authApp("app1","secret1")
