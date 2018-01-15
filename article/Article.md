@@ -22,7 +22,7 @@ This article was originally presented at Linux Conf AU 2018
 
 # Introduction
 
-/![A Clever Meme](/images/meme.jpg
+![A Clever Meme](/images/meme.jpg
 "One Does Not Simply Generate API Docs")
 
 API developers need to provide their community with good quality API
@@ -125,7 +125,7 @@ API documentation must be:
 
 ## Make the Documentation Useful and Easy To Understand
 
-/![We don’t like walls of text](/images/batmanrobinholywalloftext.jpg)
+![We don’t like walls of text](/images/batmanrobinholywalloftext.jpg)
 
 **Solid walls of text are hard to digest**
 
@@ -383,15 +383,15 @@ formats.
 Here are some examples of how you can use the tools to generate your
 final documents.
 
-Figure {@fig:makePDF} shows the steps to create a simple PDF file
+Figure [1](#fig:makePDF) shows the steps to create a simple PDF file
 
-/![Creating a PDF file](/images/toolsInUse2PDF.png)
+![Figure 1: Creating a PDF file](/images/toolsInUse2PDF.png)
 
-The steps (see figure {@fig:makeMD}) to create a set of markdown files
-is very similar, but the images are not embedded in the final output
-file.
+The steps (see figure [2](#fig:makeMD)) to create a set of markdown
+files is very similar, but the images are not embedded in the final
+output file.
 
-/![Creating GitHub wiki files](/images/toolsInUse2GitHub.png)
+![Figure 2: Creating GitHub wiki files](/images/toolsInUse2GitHub.png)
 
 From the above diagrams, it’s pretty obvious that this whole process is
 complex and needs to be automated. You can use whatever build tool you
@@ -399,7 +399,7 @@ want, I use [GNU Make](https://www.gnu.org/software/make/).
 
 ## Setting up a Makefile
 
-So from figure {@fig:makePDF} we can see some of the steps we need to
+So from figure [1](#fig:makePDF) we can see some of the steps we need to
 automate the generation of various documentation artifacts.
 
 Creating a file of Pandoc markdown from M4 macro text
