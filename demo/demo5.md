@@ -20,4 +20,4 @@ A diagram
 
 ![A Cool Diagram](demo3.png)
 
-That’s it folks Published on DATE: 2018-01-16 TIME: 13:54:42
+That’s it folks Published on DATE: 2018-01-16 TIME: 13:58:53
