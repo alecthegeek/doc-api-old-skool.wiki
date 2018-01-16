@@ -51,7 +51,7 @@ First, let’s look at some fundamental questions. The WHY and WHO
 
 This article is based on work done at [PaperCut
 Software](https://www.papercut.com/) who kindly sponsored this
-presentaton at [Linux Conf AU 2018](https://linux.conf.au/2018). The
+presentation at [Linux Conf AU 2018](https://linux.conf.au/2018). The
 techniques discussed in this article are used daily to publish material
 to various PaperCut development partners, as well as the creation of
 blog posts and magazine articles.
@@ -449,7 +449,7 @@ However there are two important pieces missing:
   - Extracting specific lines from files to include their contents in
     the documentation using a stream editor.
 
-M4 handles this for us and the details are outlines below.
+M4 handles this for us and the details are outlined below.
 
 It would also be useful to get a word count by creating plain text
 output and then running that through `wc -w`.
@@ -663,11 +663,13 @@ examples are not the only options.
 
   - Build Tool: Use the automation tool you are most comfortable and
     productive with.
+
   - Language specific documentation frameworks. Many modern languages
     now come with tools for the creation of developer documentation. For
     example [Python](https://wiki.python.org/moin/DocumentationTools)
     and [Go](https://blog.golang.org/godoc-documenting-go-code). However
     many of these frameworks are limited because
+    
       - They only work effectively for a single language
       - They encourage the creation of documentation limited to a
         methods and packages/modules without providing the important
@@ -675,8 +677,15 @@ examples are not the only options.
       - They may be limited to the creation of text only material
       - Only a restricted set of output formats may be provided,
         e.g. HTML only.
+    
     However if you are happy with these constraints setup time can be
     significantly reduced.
+
+  - Macro Processors: There are a variety of such tools available.
+    Choose whichever works for you
+
+  - Diagramming Tools: You will need to be flexible depending on your
+    specific project.
 
 # Publishing to GitHub
 
@@ -691,14 +700,14 @@ On GitHub you can publish documentation in the
 
   - Repository
     [Wiki](https://help.github.com/articles/about-github-wikis/) or
-  - use [GitHub Pages](https://pages.github.com/) as a more traditinal
+  - Use [GitHub Pages](https://pages.github.com/) as a more traditinal
     set of web pages.
 
 For a Free Software project using GitHub pages makes sense, especially
 if your generated API documentation is already in HTML format. Of course
 Pandoc can create HTML output for you from markdown, or you can use a
 static site generator (for example [Jekell](https://jekyllrb.com/)) to
-create HTML assests.
+create HTML assets.
 
 I post documentation on the repository wiki and write the bulk of my
 text in GitHub flavoured Markdown (gfm). If my text is single purpose
@@ -714,7 +723,7 @@ There a couple of useful tools you can add to your toolbox
 <!-- end list -->
 
 1.  Previewing the content using a local installation of the
-    [Gollum](https://github.com/gollum/gollum) \#wiki engine. This means
+    [Gollum](https://github.com/gollum/gollum) wiki engine. This means
     content can be checked before it’s pushed to GitHub for publication.
     I have found Gollum to be the most fragile part of the tool chain
     with dependencies needing to updated frequently. However once it’s
@@ -736,17 +745,16 @@ gem install gollum rdiscount github-markdown charlock_holmes
 ### Supported Markup
 
 The examples in this article are specific to GitHub flavoured markdown.
-The apporach is similiar for the other content formats that GitHub
-supports. Please refer to the GitHib
+The approach is similar for the other content formats that GitHub
+supports. Please refer to the GitHub
 [docs](https://help.github.com/articles/adding-and-editing-wiki-pages-locally/)
 for more information.
 
-It’s handy to keep your source files, makesfiles, image assests etc in
-the wiki repo next to the final markdown and images that will be
-displayed in the GitHub interface. The thing to realise is that by
-default GitHib will only display files with a the “magic” file
-extension. So for instance you can see the `Makefile` unless you open
-this
+It’s handy to keep your source files, makefiles, image assets etc in the
+wiki repo next to the final markdown and images that will be displayed
+in the GitHub interface. The thing to realise is that by default GitHub
+will only display files with a the “magic” file extension. So for
+instance you can see the `Makefile` unless you open this
 [link](https://raw.githubusercontent.com/wiki/alecthegeek/doc-api-old-skool/Makefile)
 
 Even if a file has the magic file extension, like `*.markdown` you can
@@ -756,12 +764,12 @@ As far as I know this wrinkle is undocumented.
 
 ### Creating a table of contents
 
-It’s often convicenent to add a table of contents to larger wiki pages.
+It’s often convenient to add a table of contents to larger wiki pages.
 This can be placed in a file `_Sidebar.md` in the same subdirectory as
 the wiki page. *NOTE* The sidebar content is shared across all files in
-the directory and any subdiretories that do not conrain a `_Sidebade.md`
-file. This can place contraints on how to lay out the file content of
-your wiki.
+the directory and all subdirectories that do not contain a
+`_Sidebade.md` file. This can place constraints on how to lay out the
+file content of your wiki.
 
 There are a few utilities that can generate a TOC for you,
 [gh-md-toc](https://github.com/ekalinin/github-markdown-toc) has worked
