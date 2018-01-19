@@ -1,5 +1,6 @@
 PROJECT:=Article
 CURRENT_BRANCH=master
+IMAGE_DIR:=images
 
 .SUFFIXES:
 .PHONY: clean all wc pdf html plain pmd wiki preview publish
@@ -22,7 +23,8 @@ endif
 PANDOC_FLAGS := --number-sections --standalone -f markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos
 PANDOC_MD_FLAGS := $(PANDOC_FLAGS) -t gfm --template=_template.markdown
 DOCUMENTCLASS := article
-PANDOC_PDF_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --toc
+PANDOC_PDF_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --toc --resource-path=$(IMAGE_DIR)
+PANDOC_WORD_FLAGS := $(PANDOC_FLAGS) -V documentclass=$(DOCUMENTCLASS) --resource-path=$(IMAGE_DIR)  --reference-doc=custom-reference.docx --toc
 
 THISMAKEFILE := $(lastword $(MAKEFILE_LIST))
 
@@ -57,7 +59,7 @@ images/%.png: images/%.gv images/commonProcess.gv $(THISMAKEFILE)
 	git add $@
 	-git commit -m "Make committed $@"
 
-images/%.png: images/%.plantum $(THISMAKEFILE)l
+images/%.png: images/%.plantuml $(THISMAKEFILE)l
 	plantuml -tpng $<
 	git add $@
 	-git commit -m "Make committed $@"
@@ -66,7 +68,7 @@ wc: article/$(PROJECT).pmd
 	@echo Word count: $$(pandoc $(PANDOC_FLAGS) -t plain  $< | wc -w)
 
 $(PROJECT).docx: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
-	pandoc $(PANDOC_FLAGS) --toc $< -o $@
+	pandoc $(PANDOC_WORD_FLAGS) $< -o $@
 
 $(PROJECT).txt: article/$(PROJECT).pmd $(THISMAKEFILE)
 	pandoc $(PANDOC_FLAGS) -t plain $< -o $@
@@ -80,8 +82,10 @@ $(PROJECT).html: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 
 # Create a GitHub markdown file by running Pandoc
 article/$(PROJECT).md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
-	pandoc $(PANDOC_MD_FLAGS) -o $@ $<
-	git add $@ 
+	# Fix the image links
+	sed -Ee 's/^(!\[[^]]+\]\()/\1\/$(IMAGE_DIR)\//' $< | \
+	pandoc $(PANDOC_MD_FLAGS) -o $@
+	git add $@
 
 # If main artcle updated regen the TOC
 article/_Sidebar.md: article/$(PROJECT).md
@@ -89,7 +93,7 @@ article/_Sidebar.md: article/$(PROJECT).md
 	git add $@
 
 preview: wiki
-	git commit -m "Committed for preview"
+	-git commit -m "Committed for preview"
 	ps -u $(USER) | awk '/$(GOLLUM)/ {print("kill " $$2)}'; \
 	gollum --ref $(CURRENT_BRANCH) > /tmp/gollum.log 2>&1 & \
 	echo Starting gollum; \
