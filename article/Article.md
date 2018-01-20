@@ -328,7 +328,8 @@ choices depending on your needs and experience.
     pdf, and GitHub Markdown as needed. The other advantage with Pandoc
     is that if we currently have internal API documentation written in
     tools like MS Word we can export it to a Markdown format when
-    starting our documentation project.
+    starting our documentation project. This is discussed further
+    [here](https://github.com/alecthegeek/doc-api-old-skool/blob/master/ConvertingWordDocumentsIntoMarkdown.docx)
 
   - Build Automation: [GNU Make](https://www.gnu.org/software/make/) -
     Automates the documentation build and makes it easier to run the
@@ -342,22 +343,20 @@ using Git because I will publish material to GitHub.
 Most of the above tools can be installed via your package manager, for
 instance:
 
-``` 
-# Add core doc tools
-sudo apt-get install -y plantuml graphviz make m4 vim-gtk git python3-pip python3-dev python3-setuptools python3-wheel
-# Can't install Pandoc from standard repos because it's very out of date
-cd /tmp
-wget https://github.com/jgm/pandoc/releases/download/2.1/pandoc-2.1-1-amd64.deb
-sudo dpkg --install pandoc*.deb
-
-# Want to build PDF files with Pandoc, need latex
-sudo apt-get install -y texlive
-
-# Want x ref for figures in Pandoc
-pip install --upgrade --pre pandoc-figno
-
-
-```
+    # Add core doc tools
+    sudo apt-get install -y plantuml graphviz make m4 vim-gtk git python3-venv python3-dev python3-wheel python3-setuptools python3-pip python3-pandocfilters python3-psutil python3-wheel
+    
+    # Actually need to manually install later version of plantuml because Debian version is so out of date
+    # This is a dirty hack
+    sudo wget https://downloads.sourceforge.net/project/plantuml/1.2018.0/plantuml.1.2018.0.jar -O /usr/share/plantuml/plantuml.jar
+    
+    # Install a Python virtual env
+    
+    VENV_HOME=~/py3venv/pandoc
+    
+    mkdir -p $VENV_HOME
+    python3 -m venv $VENV_HOME
+    source $VENV_HOME/bin/activate
 
 A complete example setup script,
 `[toolSetup.sh](https://github.com/alecthegeek/doc-api-old-skool/blob/master/toolSetup.sh)`,
@@ -426,16 +425,24 @@ slightly different.
     # Create a GitHub markdown file by running Pandoc
     article/$(PROJECT).md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
         # Fix the image links
+        sed -Ee 's/^(!\^+\]\()/\1\/$(IMAGE_DIR)\//' $< | \
+        pandoc $(PANDOC_MD_FLAGS) -o $@
+
+\newpage
 
 Note that the flags passed to Pandoc are slightly different in each
 case:
 
-    PANDOC_MD_FLAGS := --number-sections --standalone -f 
-    markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    -t gfm --template=_template.markdown
-    PANDOC_PDF_FLAGS := --number-sections --standalone -f 
-    markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
-    -V documentclass=article --toc --resource-path=images
+``` 
+PANDOC_MD_FLAGS := --number-sections --standalone -f 
+markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
+-t gfm --template=_template.markdown
+
+PANDOC_PDF_FLAGS := --number-sections --standalone -f 
+markdown+startnum+smart+yaml_metadata_block --filter pandoc-fignos 
+-V documentclass=article --toc --resource-path=images
+
+```
 
 We can create images from Plantuml file as follows:
 
