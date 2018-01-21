@@ -22,7 +22,8 @@ This article was originally presented at Linux Conf AU 2018
 
 # Introduction
 
-[[/images/meme.jpg|One Does Not Simply Generate API Docs]]
+![A Clever Meme](https://github.com/alecthegeek/doc-api-old-skool/wiki/images/meme.jpg
+"One Does Not Simply Generate API Docs")
 
 API developers need to provide their community with good quality API
 documents that are current, correct and useful. Just throwing an API
@@ -39,7 +40,7 @@ and hosting services, plus some time to set up a docs “build” system you
 can make edits quickly and easily so that the documentation is more
 likely to be kept up to date, and be useful.
 
-We will discuss at some guiding principles and considerations before
+We will discuss some guiding principles and considerations before
 providing detailed examples of how you might implement such a system
 with a specific toolchain. However, you’ll need to adapt these ideas to
 your specific needs and environment. Each project will be different.
@@ -98,7 +99,7 @@ For a public API the following comments are generally applicable
     your documentation, and may have trouble reading any complex text
     you provide
 2.  Readers will have varying levels of skill and technical experience,
-    and assuming specific knowledge may make it very hard to adopt your
+    and assuming specific knowledge may make it very hard to adapt your
     API
 3.  Don’t assume a specific set of developer tools and implementation
     languages. Most network APIs are language agnostic. Even if your API
@@ -106,7 +107,7 @@ For a public API the following comments are generally applicable
     (e.g. build tools)
 4.  Organisational cultural differences can also play a role. For
     instance, developers from larger, older, organisations may struggle
-    to adopt to casual and frequently updated information or consume
+    to adapt to casual and frequently updated information or consume
     information from videos and other multimedia formats.
 
 Now we have a landscape we can start to look at what we need to create
@@ -145,13 +146,13 @@ following reasons
 
 1.  A picture is worth a thousand word\`
 2.  Complete solutions provide context and show, in a concrete manner,
-    how various features work together. They can also be used as
+    \#how various features work together. They can also be used as
     templates for developers working in their own solution.
 3.  Small code samples can emphasise specific details
 4.  Textual explanations can fill in the details and provide additional
-    information, *if* they are simple and easy to read
+    information, \#*if* they are simple and easy to read
 5.  API reference documentation provides the backup material. It is
-    important, but on it’s own it can be unusable for the reasons
+    important, \#but on its own it can be unusable for the reasons
     mentioned elsewhere.
 
 Make sure your textual content follows good practice guidelines for
@@ -171,11 +172,11 @@ future audiences.
 
 ## Keeping the material Accurate and Complete
 
-This is ongoing maintenance effort and their are no short cuts
+This is ongoing maintenance effort and there are no shortcuts
 
 1.  Provide complete sample solutions, these are the *unit tests* for
-    your documentation. \#If the documentation does not fully explain
-    the solutions provdied then it is incomplete
+    your documentation. If the documentation does not fully explain the
+    solutions provided then it is incomplete
 2.  Keep sample solutions up to date and use these to test your
     assumptions about the API
 3.  Respond to community questions by updating the documentation rather
@@ -251,8 +252,8 @@ worthwhile to either ignore or work around them..
 Text written in gfm can be published directly to a GitHub wiki, and if
 that is your only publishing engine then it’s the simplest route.
 However pmd can be formatted, via the Pandoc tool, into in multiple
-pulication formats, including gfm, html, pdf and many others. This makes
-pmd a more flexible choice.
+publication formats, including gfm, HTML, PDF and many others. This
+makes pmd a more flexible choice.
 
 If you already use a markup language such as
 [Docbook](http://docbook.org/whatis) or
@@ -267,7 +268,7 @@ that you can use Pandoc to export such formats into an easier to use
 markup language of your choice.
 
 In the workflow I use there is a lot more text processing going on than
-just document formating. For this I have the easiest approach is to use
+just document formatting. For this I have the easiest approach is to use
 a [macro
 processor](https://en.wikipedia.org/wiki/General-purpose_macro_processor).
 
@@ -277,7 +278,7 @@ along the way. This is very useful to insert additional content into the
 documentation. For instance
 
   - source code
-  - output from running sample sultions.
+  - output from running sample solutions.
 
 This content can be greatly enhanced by the power of the Bash script
 engine and the rich set of UNIX text processing tools, managed via the
@@ -292,12 +293,12 @@ be changed.
 ## To create and manage diagrams and pictures
 
 Most packages will allow the user to edit pictures in some source
-format. It’s then usually required to export the image into a png of
+format. It’s then usually required to export the image into a png or
 jpeg file for instance. Ideally exporting the image files can be done
 from the command line and automated via a build tool.
 
 Even better are diagramming tools that take text files and turn them
-into images. Not only are they easier to manage but they can be modifed
+into images. Not only are they easier to manage but they can be modified
 by a macro processor before the image is created.
 
 ## Specific tool suggestions
@@ -332,7 +333,7 @@ choices depending on your needs and experience.
 
   - Build Automation: [GNU Make](https://www.gnu.org/software/make/) -
     Automates the documentation build and makes it easier to run the
-    various parts of the tool chain.
+    various parts of the toolchain.
 
 You also need your favourite text editor and version control tool. I’m
 using Git because I will publish material to GitHub.
@@ -450,7 +451,7 @@ We can create images from Plantuml file as follows:
 
 However there are two important pieces missing:
 
-  - Running an executable program to include it’s output in the
+  - Running an executable program to include its output in the
     documentation
   - Extracting specific lines from files to include their contents in
     the documentation using a stream editor.
@@ -468,7 +469,7 @@ wc: article/$(PROJECT).pmd
 # M4 macro processor.
 
 M4 is so central to the workflow used here that it’s worth showing some
-additional details. Remember that M4 copies it’s input to it’s output,
+additional details. Remember that M4 copies its input to it’s output,
 but modifies the content in response to the directives it encounters.
 
 For example to copy the installation steps for the Gollum wiki server
@@ -480,7 +481,7 @@ into this document I add the following
 which results in
 
 ``` 
-# Install Gollum for for Preview
+# Install Gollum for Preview
 sudo apt-get -y install libicu-dev
 gem install gollum rdiscount github-markdown charlock_holmes
 
@@ -518,14 +519,14 @@ So let’s look at some specific examples. I have a simple Python
 [script](https://github.com/alecthegeek/doc-api-old-skool/blob/master/src/server.py)
 that exposes a simple API.
 
-The code is laid out out in a specific way because I plan to:
+The code is laid out in a specific way because I plan to:
 
   - extract specific portions of code to include in my documentation
   - use Python’s built-in documentation features to create content
 
 To start with let’s extract some API documentation:
 
-  - `authApp()` – Validate application credetionls and return a sessions
+  - `authApp()` – Validate application credentials and return a session
     ID
   - `userExists()` – Does a user exist?
   - `getActiveUserUUID()` – Get the UUID for given active user
@@ -561,9 +562,9 @@ Line 2-3 extracts a list of the method calls exported by the API. This
 depends on the Python XML-RPC library feature that uses the
 `register.function()` to export an API call. The use of `sed` here is
 fairly advanced and a detailed explanation of this pattern substitution
-could almost make another talk\! However it’s fair to say that you can
-use any sophisticated pattern matching and substitution tool you want,
-for instance Gawk, Perl or Python.
+could almost make another talk\! However. It’s fair to say that you can
+use any sophisticated pattern matching and substitution tool you want
+for instance, Gawk, Perl or Python.
 
 Line 8-10 is a short Python script that extracts the `__doc__` attribute
 on each API method. Again this is another language specific feature and
@@ -621,7 +622,7 @@ inserts the Python code
 ```
 
 Notice that the above code fragment has been indented because it’s
-intended in the code. Let’s get ride of
+intended in the code. Let’s get rid of
 that
 
 ``` bash
@@ -680,11 +681,12 @@ examples are not the only options.
       - They encourage the creation of documentation limited to a
         methods and packages/modules without providing the important
         broader context
-      - They may be limited to the creation of text only material
+      - They may be limited to the creation of only textual material
+        with no helpfule diagrams
       - Only a restricted set of output formats may be provided,
         e.g. HTML only.
     
-    However if you are happy with these constraints setup time can be
+    However, if you are happy with these constraints setup time can be
     significantly reduced.
 
   - Macro Processors: There are a variety of such tools available.
@@ -706,13 +708,13 @@ On GitHub you can publish documentation in the
 
   - Repository
     [Wiki](https://help.github.com/articles/about-github-wikis/) or
-  - Use [GitHub Pages](https://pages.github.com/) as a more traditinal
+  - Use [GitHub Pages](https://pages.github.com/) as a more traditional
     set of web pages.
 
 For a Free Software project using GitHub pages makes sense, especially
 if your generated API documentation is already in HTML format. Of course
 Pandoc can create HTML output for you from markdown, or you can use a
-static site generator (for example [Jekell](https://jekyllrb.com/)) to
+static site generator (for example [Jekyell](https://jekyllrb.com/)) to
 create HTML assets.
 
 I post documentation on the repository wiki and write the bulk of my
@@ -731,15 +733,15 @@ There a couple of useful tools you can add to your toolbox
 1.  Previewing the content using a local installation of the
     [Gollum](https://github.com/gollum/gollum) wiki engine. This means
     content can be checked before it’s pushed to GitHub for publication.
-    I have found Gollum to be the most fragile part of the tool chain
-    with dependencies needing to updated frequently. However once it’s
+    I have found Gollum to be the most fragile part of the toolchain
+    with dependencies needing to updated frequently. However, once it’s
     working it makes updating a lot faster. Note that you will need a
     working Ruby environment for this
 
 <!-- end list -->
 
 ``` 
-# Install Gollum for for Preview
+# Install Gollum for Preview
 sudo apt-get -y install libicu-dev
 gem install gollum rdiscount github-markdown charlock_holmes
 
@@ -751,20 +753,22 @@ gem install gollum rdiscount github-markdown charlock_holmes
 ### Supported Markup
 
 The examples in this article are specific to GitHub flavoured markdown.
-The approach is similar for the other content formats that GitHub
-supports. Please refer to the GitHub
+The approach is similar to the other content formats that GitHub
+supports.
+
+Please refer to the GitHub
 [docs](https://help.github.com/articles/adding-and-editing-wiki-pages-locally/)
 for more information.
 
 It’s handy to keep your source files, makefiles, image assets etc in the
 wiki repo next to the final markdown and images that will be displayed
 in the GitHub interface. The thing to realise is that by default GitHub
-will only display files with a the “magic” file extension. So for
-instance you can see the `Makefile` unless you open this
+will only display files with the “magic” file extension. So for instance
+you cannot see the `Makefile` unless you open this
 [link](https://raw.githubusercontent.com/wiki/alecthegeek/doc-api-old-skool/Makefile)
 
 Even if a file has the magic file extension, like `*.markdown` you can
-hid it in the wiki interface by putting an `_` at the front. For
+hide it in the wiki interface by putting an `_` at the front. For
 [example](https://raw.githubusercontent.com/wiki/alecthegeek/doc-api-old-skool/_template.markdown).
 As far as I know this wrinkle is undocumented.
 
