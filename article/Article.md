@@ -22,8 +22,7 @@ This article was originally presented at Linux Conf AU 2018
 
 # Introduction
 
-![A Clever Meme](/images/meme.jpg
-"One Does Not Simply Generate API Docs")
+[[/images/meme.jpg|One Does Not Simply Generate API Docs]]
 
 API developers need to provide their community with good quality API
 documents that are current, correct and useful. Just throwing an API
