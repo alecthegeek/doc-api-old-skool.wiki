@@ -222,9 +222,10 @@ soon as possible. All material will be affected, including: sample
 solutions; textual explanations; and diagrams.
 
 **Ease of update and publication are fundamental to help ease to burden
-of maintenance and encourages you to keep the content current.**
+of maintenance and encourages you to keep the content
+current.**
 
-## Provide material that is accessible to the widest possible audience
+## Provide accessible material that can be used by as many people as possible
 
 Providing detailed guidelines on making documentation accessible is
 beyond the scope of this document. However some general statements and

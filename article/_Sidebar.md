@@ -10,7 +10,7 @@ Table of Contents
       * [Make the Documentation Useful and Easy To Understand](#make-the-documentation-useful-and-easy-to-understand)
       * [Keeping the material Accurate and Complete](#keeping-the-material-accurate-and-complete)
       * [Keep the Documentation Current](#keep-the-documentation-current)
-      * [Provide material that is accessible to the widest possible audience](#provide-material-that-is-accessible-to-the-widest-possible-audience)
+      * [Provide accessible material that can be used by as many people as possible](#provide-accessible-material-that-can-be-used-by-as-many-people-as-possible)
    * [How can we create, maintain and manage this content?](#how-can-we-create-maintain-and-manage-this-content)
       * [Content Format and Text Manipulation](#content-format-and-text-manipulation)
       * [Creating and managing textual content](#creating-and-managing-textual-content)
