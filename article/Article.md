@@ -235,7 +235,7 @@ recommendations can be made.
     audiences
   - When writing text make sure you consider that your audience are
     diverse:
-      - The language you use could not be the same as the language your
+      - The language you use is not be the same as the language your
         audience uses
       - Some organisations prefer to consume stable assets. Absorbing
         frequent improvements or changes may be a problem and you should
