@@ -39,14 +39,14 @@ Using free tools and hosting services,
 plus some time to set up a docs "build" system you can make edits quickly and easily
 so that the documentation is more likely to be kept up to date, and be useful.
 
-We will discuss at some guiding principles and considerations before
+We will discuss some guiding principles and considerations before
 providing detailed examples of how you might implement such a system with a specific toolchain.
 However, you'll need to adapt these ideas to your specific needs and environment.
 Each project will be different.
 
 First, let's look at some fundamental questions. The WHY and WHO
 
-## Acknowledgment
+## Acknowledgments
 
 This article is based on work done at [PaperCut Software](https://www.papercut.com/)
 who kindly sponsored this
@@ -54,6 +54,16 @@ presentation at [Linux Conf AU 2018](https://linux.conf.au/2018).
 The techniques discussed in this article are used daily to publish material
 to various PaperCut development partners, as well as the creation of blog posts and
 magazine articles.
+
+The content in this article was updated and improved after the author attended
+Linux Conf AU 2018. Specific sources of inspiration were:
+
+* [Writing Workshop for Devs](https://youtu.be/FJHsnqyvOjY)
+presented by
+[Heidi Waterhouse](https://www.heidiwaterhouse.com/)
+
+* [Practical hands-on accessibility](https://youtu.be/_B1o6DyLCVY) presented
+Nicolas Steenhout [Nicolas Steenhout](https://twitter.com/vavroom)
 
 # Why is API documentation important?
 
@@ -94,13 +104,13 @@ For a public API the following comments are generally applicable
 #. Your audience may not be confident with language you use to write your documentation,
 and may have trouble reading any complex text you provide
 #. Readers will have varying levels of skill and technical experience,
-and assuming specific knowledge may make it very hard to adopt your API
+and assuming specific knowledge may make it very hard to adapt your API
 #. Don't assume a specific set of developer tools and implementation languages.
 Most network APIs are language agnostic.
 Even if your API requires a specific language the other tooling may be different (e.g. build tools)
 #. Organisational cultural differences can also play a role.
 For instance, developers from larger, older, organisations may struggle to
-adopt to casual and frequently updated information or consume information
+adapt to casual and frequently updated information or consume information
 from videos and other multimedia formats.
 
 Now we have a landscape we can start to look at what we need to create and support
@@ -115,6 +125,7 @@ API documentation must be:
 * Accurate
 * Complete
 * Current
+* Accessible
 
 ## Make the Documentation Useful and Easy To Understand
 
@@ -134,12 +145,15 @@ For instance
 
 The material listed above is emphasised in a specific order for the following reasons
 
-#. A picture is worth a thousand word`
-#. Complete solutions provide context and show, in a concrete manner, how various features work together.
+#. A picture is worth a thousand word
+#. Complete solutions provide context and show, in a concrete manner,
+#how various features work together.
 They can also be used as templates for developers working in their own solution.
 #. Small code samples can emphasise specific details
-#. Textual explanations can fill in the details and provide additional information, _if_ they are simple and easy to read
-#. API reference documentation provides the backup material. It is important, but on it's own it can be unusable for the reasons mentioned elsewhere.
+#. Textual explanations can fill in the details and provide additional information,
+#_if_ they are simple and easy to read
+#. API reference documentation provides the backup material. It is important,
+#but on its own it can be unusable for the reasons mentioned elsewhere.
 
 Make sure your textual content follows good practice guidelines for international audiences. For example:
 
@@ -155,10 +169,10 @@ for your current and future audiences.
 
 ## Keeping the material Accurate and Complete
 
-This is ongoing maintenance effort and their are no short cuts
+This is ongoing maintenance effort and there are no shortcuts
 
 #. Provide complete sample solutions, these are the _unit tests_ for your documentation.
-#If the documentation does not fully explain the solutions provdied  then it is incomplete
+If the documentation does not fully explain the solutions provided  then it is incomplete
 #. Keep sample solutions up to date and use these to test your assumptions about the API
 #. Respond to community questions by updating the documentation rather than answering directly
 #. Fix all reported documentation bugs as soon as possible. Encourage your community to report issues.
@@ -190,12 +204,28 @@ All material will be affected, including: sample solutions; textual explanations
 **Ease of update and publication are fundamental to help ease to burden of maintenance and
 encourages you to keep the content current.**
 
+## Provide accessible material that can be used by as many people as possible
+
+Providing detailed guidelines on making documentation accessible
+is beyond the scope of this document.
+However some general statements and recommendations can be made.
+
+* Follow published good practice guidelines for special needs audiences
+* When writing text make sure you consider that your audience are diverse:
+  * The language you use is not be the same as the language your audience uses
+  * Some organisations prefer to consume stable assets.
+Absorbing frequent improvements or changes may be a problem and you should be transparent about the way you update documentation
+* Be extremely careful with images and diagrams:
+  * Make [appropriate use of the `<alt>` attribute](https://youtu.be/SBrkSyA-GG4?t=4m15s).
+  * Don't use screenshots. They are often hard to understand, hide important information and get out of date very easily.
+  * Make sure that any data content provided in images is also discussed fully on the text.
+This allows people using screen reading technology to also understand the information.
+
 # How can we create, maintain and manage this content?
 
 ## Content Format and Text Manipulation
 
 The core objective for this documentation workflow is
-
 
 > The tools and workflow should allow changes to be published as soon as possible (usually within minutes of identifying the need)
 
@@ -223,9 +253,8 @@ Text written in gfm can be published directly to a GitHub wiki,
 and if that is your only
 publishing engine then it's the simplest route.
 However pmd can be formatted, via the Pandoc tool,
-into in multiple pulication formats,
-including gfm, html, pdf and
-many others.
+into in multiple publication formats,
+including gfm, HTML, PDF and many others.
 This makes pmd a more flexible choice.
 
 If you already use a markup language such as [Docbook](http://docbook.org/whatis)
@@ -239,7 +268,7 @@ managing updates is too great. The good news is that you can use Pandoc to expor
 such formats into an easier to use markup language of your choice.
 
 In the workflow I use there is a lot more text processing going
-on than just document formating. For this I have the easiest
+on than just document formatting. For this I have the easiest
 approach is to use a [macro processor](https://en.wikipedia.org/wiki/General-purpose_macro_processor).
 
 A macro processor is a tool that copies it's input to its output,
@@ -247,7 +276,7 @@ but changes the output depending on the directives it finds in the input along t
 This is very useful to insert additional content into the documentation. For instance
 
 * source code
-* output from running sample sultions.
+* output from running sample solutions.
 
 This content can be greatly enhanced by the power of the Bash script engine and
 the rich set of UNIX text processing tools,
@@ -264,13 +293,13 @@ This reduces maintenance when some common aspect of the documentation
 
 Most packages will allow the user to edit pictures in some source
 format. It's then usually required to export the image into
-a png of jpeg file for instance.
+a png or jpeg file for instance.
 Ideally exporting the image files can be done
 from the command line and automated via a build tool.
 
 Even better are diagramming tools that take text files and
 turn them into images. Not only are they easier to manage
-but they can be modifed by a macro processor before the
+but they can be modified by a macro processor before the
 image is created.
 
 ## Specific tool suggestions
@@ -296,9 +325,10 @@ An simple example is given in the
 In our example, Pandoc Markdown is our source format and output created in HTML, pdf,
 and GitHub Markdown as needed. The other advantage with Pandoc is that if we currently have internal API
 documentation written in tools like MS Word we can export it to a Markdown
-format when starting our documentation project.
+format when starting our documentation project. This is discussed further
+[here](https://github.com/alecthegeek/doc-api-old-skool/blob/master/ConvertingWordDocumentsIntoMarkdown.docx)
 
-* Build Automation: [GNU Make](https://www.gnu.org/software/make/) - Automates the documentation build and makes it easier to run the various parts of the tool chain.
+* Build Automation: [GNU Make](https://www.gnu.org/software/make/) - Automates the documentation build and makes it easier to run the various parts of the toolchain.
 
 You also need your favourite text editor and version control tool. I'm using Git
 because I will publish material to GitHub.
@@ -384,7 +414,7 @@ m4_esyscmd([[sed -ne '/images\/%.png: images\/%.plantuml/,+1p' Makefile]])
 
 However there are two important pieces missing:
 
-* Running an executable program to include it's output in the documentation
+* Running an executable program to include its output in the documentation
 * Extracting specific lines from files to include their contents in the documentation using a stream editor.
 
 M4 handles this for us and the details are outlined below.
@@ -399,7 +429,7 @@ m4_esyscmd([[sed -ne '/^wc:/,+1p' Makefile]])
 # M4 macro processor.
 
 M4 is so central to the workflow used here that it's worth showing some
-additional details. Remember that M4 copies it's input to it's output,
+additional details. Remember that M4 copies its input to it's output,
 but modifies the content in response to the directives it encounters.
 
 For example to copy the installation steps for the Gollum wiki server into this document I
@@ -441,7 +471,7 @@ So let's look at some specific examples. I have a simple Python
 [script](https://github.com/alecthegeek/doc-api-old-skool/blob/master/src/server.py)
 that exposes a simple API.
 
-The code is laid out out in a specific way because I plan to:
+The code is laid out in a specific way because I plan to:
 
 * extract specific portions of code to include in my documentation
 * use Python's built-in documentation features to create content
@@ -487,8 +517,8 @@ This depends on the Python XML-RPC library feature that uses
 the `register.function()` to export an API call.
 The use of `sed` here is fairly advanced and a detailed explanation
 of this pattern substitution could almost make another talk!
-However it's fair to say that you can use any sophisticated pattern matching
-and substitution tool you want, for instance Gawk, Perl or Python.
+However. It's fair to say that you can use any sophisticated pattern matching
+and substitution tool you want for instance, Gawk, Perl or Python.
 
 Line 8-10 is a short Python script that extracts the `__doc__` attribute
 on each API method. Again this is another language specific feature and
@@ -536,7 +566,7 @@ inserts the Python code
 m4_esyscmd([[sed -ne '/proxy.authApp/p' ../filerepo/src/client1.py]])
 ```
 
-Notice that the above code fragment has been indented because it's intended in the code. Let's get ride of that
+Notice that the above code fragment has been indented because it's intended in the code. Let's get rid of that
 
 ```bash
 [[m4_esyscmd([[sed -ne '/proxy.authApp/s/^[[:blank:]]*//p' ../filerepo/src/client1.py]])]]
@@ -585,10 +615,10 @@ For example [Python](https://wiki.python.org/moin/DocumentationTools) and [Go](h
 However many of these frameworks are limited because
   * They only work effectively for a single language
   * They encourage the creation of documentation limited to a methods and packages/modules without providing the important broader context
-  * They may be limited to the creation of text only material
+  * They may be limited to the creation of only textual material with no helpfule diagrams
   * Only a restricted set of output formats may be provided, e.g. HTML only.
 
-  However if you are happy with these constraints setup time can be significantly reduced.
+  However, if you are happy with these constraints setup time can be significantly reduced.
 
 * Macro Processors: There are a variety of such tools available. Choose whichever works for you
 * Diagramming Tools: You will need to be flexible depending on your specific project.
@@ -605,14 +635,14 @@ and at the time GitLab did not have all the features I needed.
 On GitHub you can publish documentation in the
 
 * Repository [Wiki](https://help.github.com/articles/about-github-wikis/) or
-* Use [GitHub Pages](https://pages.github.com/) as a more traditinal set of web pages.
+* Use [GitHub Pages](https://pages.github.com/) as a more traditional set of web pages.
 
 For
 a Free Software project using GitHub pages makes sense, especially if
 your generated API documentation is already in HTML format.
 Of course Pandoc can create HTML output for you from markdown,
 or you can use a static site generator
-(for example [Jekell](https://jekyllrb.com/)) to 
+(for example [Jekyell](https://jekyllrb.com/)) to 
 create HTML assets.
 
 I post documentation on the repository wiki and write the bulk of
@@ -631,9 +661,10 @@ There a couple of useful tools you can add to your toolbox
 [Gollum](https://github.com/gollum/gollum) wiki engine.
 This means content can be checked before it's pushed to GitHub for publication.
 I have found Gollum to be the most
-fragile part of the tool chain with dependencies needing to updated frequently. However once it's
-working it makes updating a lot faster.
+fragile part of the toolchain with dependencies needing to updated frequently.
+However, once it's working it makes updating a lot faster.
 Note that you will need a working Ruby environment for this
+
 ```
 m4_esyscmd([[sed -ne '/Install Gollum/,+4p' ../filerepo/toolSetup.sh]])
 ```
@@ -643,7 +674,8 @@ m4_esyscmd([[sed -ne '/Install Gollum/,+4p' ../filerepo/toolSetup.sh]])
 ### Supported Markup 
 
 The examples in this article are specific to GitHub flavoured markdown.
-The approach is similar for the other content formats that GitHub supports.
+The approach is similar to the other content formats that GitHub supports.
+
 Please refer to the GitHub
 [docs](https://help.github.com/articles/adding-and-editing-wiki-pages-locally/)
 for more information.
@@ -651,11 +683,11 @@ for more information.
 It's handy to keep your source files, makefiles, image assets etc in
 the wiki repo next to the final markdown and images that will be
 displayed in the GitHub interface. The thing to realise is that by
-default GitHub will only display files with a the "magic" file extension.
-So for instance you can see the `Makefile` unless you open this
+default GitHub will only display files with the "magic" file extension.
+So for instance you cannot see the `Makefile` unless you open this
 [link](https://raw.githubusercontent.com/wiki/alecthegeek/doc-api-old-skool/Makefile)
 
-Even if a file has the magic file extension, like `*.markdown` you can hid it
+Even if a file has the magic file extension, like `*.markdown` you can hide it
 in the wiki interface by putting an `_` at the front.
 For [example](https://raw.githubusercontent.com/wiki/alecthegeek/doc-api-old-skool/_template.markdown).
 As far as I know this wrinkle is undocumented.
@@ -672,14 +704,18 @@ There are a few utilities that can generate a TOC for you, [gh-md-toc](https://g
 has worked well at PaperCut. Just add `gh-md-toc $@ > _Sidebar.md` to your build file, assuming
 `$@` is your wiki output file.
 
-# Further Reading
+# Further Reading, Meetups, Videos and other resources
 
 * IBM [Writing for an international audience](https://www.google.com.au/search?q=Writing+English+for+international+audiences&oq=Writing+English+for+international+audiences&aqs=chrome..69i57.13409j0j7&sourceid=chrome&ie=UTF-8)
 * ITECOM [Guidelines for Writing English Language Technical Documentation for an International Audience](http://www.tekom.de/upload/alg/INTECOM_Guidelines.pdf)
 * The [Economist Style Guide](https://shop.economist.com/products/style-guide)
 * [WRITING FOR A GLOBAL AUDIENCE – 25 DO’S AND DON’TS](https://www.globalme.net/blog/writing-for-a-global-audience-25-dos-and-donts). Actually written about making text easier to translate, but still good advice.
-* [ASD Simplified Technical English](https://www.techscribe.co.uk/techw/asd-simplified-technical-english.htm
+* [ASD Simplified Technical English](https://www.techscribe.co.uk/techw/asd-simplified-technical-english.htm)
 * [Rocking the docs: improving Mycroft's documentation](https://mycroft.ai/blog/improving-mycrofts-documentation/)
+* [API the Docs](http://apithedocs.org/)
+* [Pronovix blog](https://pronovix.com/articles)
+
+
 
 ## Copyright and License
 

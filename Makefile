@@ -1,6 +1,7 @@
 PROJECT:=Article
 CURRENT_BRANCH=master
-IMAGE_DIR:=images
+IMAGE_DIR := images
+WIKI_URL := https://github.com/alecthegeek/doc-api-old-skool/wiki
 
 .SUFFIXES:
 .PHONY: clean all wc pdf html plain pmd wiki preview publish
@@ -80,10 +81,13 @@ $(PROJECT).pdf: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 $(PROJECT).html: article/$(PROJECT).pmd $(IMAGES) $(THISMAKEFILE)
 	pandoc $(PANDOC_FLAGS) $< -o $@
 
+
+
+
 # Create a GitHub markdown file by running Pandoc
 article/$(PROJECT).md: article/$(PROJECT).pmd  $(IMAGES) _template.markdown $(THISMAKEFILE)
 	# Fix the image links
-	sed -Ee 's/^(!\[[^]]+\]\()/\1\/$(IMAGE_DIR)\//' $< | \
+	sed -Ee 's|^(!\[[^]]+\]\()|\1$(WIKI_URL)/$(IMAGE_DIR)/|' $< | \
 	pandoc $(PANDOC_MD_FLAGS) -o $@
 	git add $@
 
