@@ -3,13 +3,14 @@ Table of Contents
 =================
 
    * [Introduction](#introduction)
-      * [Acknowledgment](#acknowledgment)
+      * [Acknowledgments](#acknowledgments)
    * [Why is API documentation important?](#why-is-api-documentation-important)
    * [Who are we writing our documentation for?](#who-are-we-writing-our-documentation-for)
    * [What do we need to create?](#what-do-we-need-to-create)
       * [Make the Documentation Useful and Easy To Understand](#make-the-documentation-useful-and-easy-to-understand)
       * [Keeping the material Accurate and Complete](#keeping-the-material-accurate-and-complete)
       * [Keep the Documentation Current](#keep-the-documentation-current)
+      * [Provide material that is accessible to the widest possible audience](#provide-material-that-is-accessible-to-the-widest-possible-audience)
    * [How can we create, maintain and manage this content?](#how-can-we-create-maintain-and-manage-this-content)
       * [Content Format and Text Manipulation](#content-format-and-text-manipulation)
       * [Creating and managing textual content](#creating-and-managing-textual-content)
@@ -25,7 +26,7 @@ Table of Contents
       * [Managing the GitHub wiki Content](#managing-the-github-wiki-content)
          * [Supported Markup](#supported-markup)
          * [Creating a table of contents](#creating-a-table-of-contents)
-   * [Further Reading](#further-reading)
+   * [Further Reading, Meetups, Videos and other resources](#further-reading-meetups-videos-and-other-resources)
       * [Copyright and License](#copyright-and-license)
 
 Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)

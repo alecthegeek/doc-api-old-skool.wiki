@@ -48,7 +48,7 @@ your specific needs and environment. Each project will be different.
 
 First, let’s look at some fundamental questions. The WHY and WHO
 
-## Acknowledgment
+## Acknowledgments
 
 This article is based on work done at [PaperCut
 Software](https://www.papercut.com/) who kindly sponsored this
@@ -56,6 +56,11 @@ presentation at [Linux Conf AU 2018](https://linux.conf.au/2018). The
 techniques discussed in this article are used daily to publish material
 to various PaperCut development partners, as well as the creation of
 blog posts and magazine articles.
+
+The content in this article was updated and improved after the author
+attended [Writing Workshop for Devs](https://youtu.be/FJHsnqyvOjY)
+presented by [Heidi Waterhouse](https://www.heidiwaterhouse.com/) at
+Linux Conf AU 2018.
 
 # Why is API documentation important?
 
@@ -123,6 +128,7 @@ API documentation must be:
   - Accurate
   - Complete
   - Current
+  - Accessible
 
 ## Make the Documentation Useful and Easy To Understand
 
@@ -146,7 +152,7 @@ make complex details easier to understand. For instance
 The material listed above is emphasised in a specific order for the
 following reasons
 
-1.  A picture is worth a thousand word\`
+1.  A picture is worth a thousand word
 2.  Complete solutions provide context and show, in a concrete manner,
     \#how various features work together. They can also be used as
     templates for developers working in their own solution.
@@ -215,6 +221,30 @@ solutions; textual explanations; and diagrams.
 
 **Ease of update and publication are fundamental to help ease to burden
 of maintenance and encourages you to keep the content current.**
+
+## Provide material that is accessible to the widest possible audience
+
+Providing detailed guidelines on making documentation accessible is
+beyond the scope of this document. However some general statements and
+recommendations can be made.
+
+  - Follow published good practice guidelines for special needs
+    audiences
+  - When writing text make sure you consider that your audience are
+    diverse:
+      - The language you use could not be the same as the language your
+        audience uses
+      - Some organisations prefer to consume stable assets. Absorbing
+        frequent improvements or changes may be a problem and you should
+        be transparent about the way you update documentation
+  - Be extremely carefully with images and diagrams:
+      - Make [appropriate use of the `<alt>`
+        attribute](https://youtu.be/SBrkSyA-GG4?t=4m15s).
+      - Don’t use screenshots. They are often hard to understand, hide
+        important information and get out of date very easily.
+      - Make sure that any data content provided in images is also
+        discussed fully on the text. This allows people using screen
+        reading technology to also understand the information.
 
 # How can we create, maintain and manage this content?
 
@@ -790,7 +820,7 @@ There are a few utilities that can generate a TOC for you,
 well at PaperCut. Just add `gh-md-toc $@ > _Sidebar.md` to your build
 file, assuming `$@` is your wiki output file.
 
-# Further Reading
+# Further Reading, Meetups, Videos and other resources
 
   - IBM [Writing for an international
     audience](https://www.google.com.au/search?q=Writing+English+for+international+audiences&oq=Writing+English+for+international+audiences&aqs=chrome..69i57.13409j0j7&sourceid=chrome&ie=UTF-8)
@@ -803,10 +833,12 @@ file, assuming `$@` is your wiki output file.
     DON’TS](https://www.globalme.net/blog/writing-for-a-global-audience-25-dos-and-donts).
     Actually written about making text easier to translate, but still
     good advice.
-  - \[ASD Simplified Technical
-    English\](https://www.techscribe.co.uk/techw/asd-simplified-technical-english.htm
+  - [ASD Simplified Technical
+    English](https://www.techscribe.co.uk/techw/asd-simplified-technical-english.htm)
   - [Rocking the docs: improving Mycroft’s
     documentation](https://mycroft.ai/blog/improving-mycrofts-documentation/)
+  - [API the Docs](http://apithedocs.org/)
+  - [Pronovix blog](https://pronovix.com/articles)
 
 ## Copyright and License
 
