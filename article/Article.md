@@ -58,9 +58,11 @@ to various PaperCut development partners, as well as the creation of
 blog posts and magazine articles.
 
 The content in this article was updated and improved after the author
-attended [Writing Workshop for Devs](https://youtu.be/FJHsnqyvOjY)
-presented by [Heidi Waterhouse](https://www.heidiwaterhouse.com/) at
-Linux Conf AU 2018.
+attended Linux Conf AU 2018. Specific sources of inspiration were: \*
+[Writing Workshop for Devs](https://youtu.be/FJHsnqyvOjY) presented by
+[Heidi Waterhouse](https://www.heidiwaterhouse.com/) \* [Practical
+hands-on accessibility](https://youtu.be/_B1o6DyLCVY) presented Nicolas
+Steenhout [Nicolas Steenhout](https://twitter.com/vavroom)
 
 # Why is API documentation important?
 
