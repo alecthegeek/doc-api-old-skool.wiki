@@ -8,8 +8,8 @@ Author: Alec Clews (PaperCut Software)
 Abstract:
 ```
 API developers need to publish good quality documents to their users.
-Just throwing an API specification onto a website is not good enough and
-will make life very hard for your ecosystem
+Throwing an API specification onto a website is not good enough and will
+make life very hard for your ecosystem
 
 This article focuses on how to create and publish documentation quickly
 and easily using a development workflow. Using Free tools and free of
@@ -27,19 +27,19 @@ Meme](https://github.com/alecthegeek/doc-api-old-skool/wiki/images/meme.jpg
 "One Does Not Simply Generate API Docs")
 
 API developers need to provide their community with good quality API
-documents that are current, correct and useful. Just throwing an API
-specification onto a website, maybe with a couple of simple examples
+documents that are current, correct and useful. Throwing an API
+specification onto a website, perhaps with a couple of simple examples
 from your unit tests, will confuse your community and make their life
 harder. Result?
 
   - Fewer people using your API, and
   - More work to support people using your API incorrectly.
 
-This article will focus on how to create and publish documentation
-quickly and easily as part of good developer workflow. Using free tools
-and hosting services, plus some time to set up a docs “build” system you
-can make edits quickly and easily so that the documentation is more
-likely to be kept up to date, and be useful.
+This article will focus on how to create and publish documentation as
+part of good developer workflow. Using free tools and hosting services,
+plus some time to set up a docs “build” system, you can make changes
+rapidly so that the documentation is more likely to be kept up to date
+and be useful.
 
 We will discuss some guiding principles and considerations before
 providing detailed examples of how you might implement such a system
@@ -58,9 +58,10 @@ to various PaperCut development partners, as well as the creation of
 blog posts and magazine articles.
 
 The content in this article was updated and improved after the author
-attended Linux Conf AU 2018. Specific sources of inspiration were: \*
-[Writing Workshop for Devs](https://youtu.be/FJHsnqyvOjY) presented by
-[Heidi Waterhouse](https://www.heidiwaterhouse.com/)
+attended Linux Conf AU 2018. Specific sources of inspiration were:
+
+  - [Writing Workshop for Devs](https://youtu.be/FJHsnqyvOjY) presented
+    by [Heidi Waterhouse](https://www.heidiwaterhouse.com/)
 
   - [Practical hands-on accessibility](https://youtu.be/_B1o6DyLCVY)
     presented Nicolas Steenhout [Nicolas
@@ -242,7 +243,7 @@ recommendations can be made.
       - Some organisations prefer to consume stable assets. Absorbing
         frequent improvements or changes may be a problem and you should
         be transparent about the way you update documentation
-  - Be extremely carefully with images and diagrams:
+  - Be extremely careful with images and diagrams:
       - Make [appropriate use of the `<alt>`
         attribute](https://youtu.be/SBrkSyA-GG4?t=4m15s).
       - Don’t use screenshots. They are often hard to understand, hide
@@ -252,6 +253,13 @@ recommendations can be made.
         reading technology to also understand the information.
 
 # How can we create, maintain and manage this content?
+
+## Docs as Code
+
+The underlying approach adopted is to manage documentation in the same
+way as we have been managing code for the last few years. This approach
+has been called **[docs as
+code](http://www.writethedocs.org/guide/docs-as-code/)**.
 
 ## Content Format and Text Manipulation
 
@@ -736,6 +744,8 @@ examples are not the only options.
 
 # Publishing to GitHub
 
+## Choice of publication platform
+
 There is nothing inherently special about publishing content to GitHub.
 You should also be able to use other services such as GitLab and
 BitBucket, but obviously they will have their own quirks.
@@ -767,9 +777,7 @@ There a couple of useful tools you can add to your toolbox
 
   - Github Markdown TOC to create a table of contents (see below)
 
-<!-- end list -->
-
-1.  Previewing the content using a local installation of the
+  - Previewing the content using a local installation of the
     [Gollum](https://github.com/gollum/gollum) wiki engine. This means
     content can be checked before it’s pushed to GitHub for publication.
     I have found Gollum to be the most fragile part of the toolchain
