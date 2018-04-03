@@ -60,7 +60,7 @@ images/%.png: images/%.gv images/commonProcess.gv $(THISMAKEFILE)
 	git add $@
 	-git commit -m "Make committed $@"
 
-images/%.png: images/%.plantuml $(THISMAKEFILE)l
+images/%.png: images/%.plantuml $(THISMAKEFILE)
 	plantuml -tpng $<
 	git add $@
 	-git commit -m "Make committed $@"
