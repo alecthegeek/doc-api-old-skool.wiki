@@ -1,0 +1,15 @@
+@startuml
+
+
+file input [
+    Plantuml input text
+]
+
+node Plantuml
+
+file Image
+
+input ==> Plantuml
+Plantuml ==> Image
+
+@enduml

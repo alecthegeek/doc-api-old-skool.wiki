@@ -1,0 +1,54 @@
+@startuml
+
+
+file OtherContent [
+    More Content
+    ====
+    e.g. code,
+        macro defintions
+]
+
+file input [
+    Source document
+    ====
+    Markdown text PLUS
+    M4 directives and macros
+
+]
+
+
+node shell [
+    Shell Process
+    ====
+    e.g. sed or Python
+]
+
+file images
+
+
+node m4
+note left
+    Text is transformed
+end note
+
+queue output [
+    Pandoc Markdown
+]
+
+node pandoc
+
+
+
+file PublicationFormat
+
+input ==> m4
+OtherContent ..> m4
+shell ..> m4
+m4 ==> output
+
+
+output ==> pandoc
+images ..> pandoc
+pandoc ==> PublicationFormat
+
+@enduml
